@@ -8,10 +8,7 @@
       name="description"
       content="Cardea brings observability and governance to AI agents. Open source, built in France and hosted in the EU."
     />
-    <meta
-      name="theme-color"
-      content="#6059f7"
-    />
+    <meta name="theme-color" content="#6059f7" />
     <link rel="icon" href="assets/cardea-icon.svg" type="image/svg+xml" />
     <link
       rel="preload"
@@ -60,6 +57,7 @@
           <img src="assets/cardea-logo.svg" alt="Cardea" class="h-12 w-auto" />
         </a>
         <div class="hidden items-center gap-7 text-sm text-ink-300 md:flex">
+          <a href="#how-it-works" class="hover:text-ink-50">How it works</a>
           <a href="#agent-map" class="hover:text-ink-50">Agent map</a>
           <a href="#use-cases" class="hover:text-ink-50">Use cases</a>
           <a href="#traces" class="hover:text-ink-50">Traces</a>
@@ -72,8 +70,16 @@
             class="grid size-8 place-items-center rounded-full text-ink-400 transition-colors hover:text-ink-50"
             aria-label="Cardea on GitHub"
             title="GitHub"
-            ><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" class="size-4"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a
-          >
+            ><svg
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+              class="size-4"
+            >
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+              /></svg
+          ></a>
           <div
             id="theme-toggle"
             class="theme-toggle"
@@ -181,8 +187,20 @@
               <a href="#pilot" class="btn-primary"
                 >Request a pilot <span aria-hidden="true">→</span></a
               >
-              <a href="https://github.com/cardeahq/cardea-gateway" class="btn-ghost"
-                ><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" class="size-4"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> View on GitHub</a
+              <a
+                href="https://github.com/cardeahq/cardea-gateway"
+                class="btn-ghost"
+                ><svg
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  class="size-4"
+                >
+                  <path
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                  />
+                </svg>
+                View on GitHub</a
               >
             </div>
           </div>
@@ -318,6 +336,229 @@
         </div>
       </section>
 
+      <!-- ───────────────────────── How it works ───────────────────────── -->
+      <section id="how-it-works" class="border-t border-ink-800">
+        <div class="mx-auto max-w-6xl px-4 py-28 sm:px-6">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title max-w-2xl">
+            One gateway between your agents and any model provider.
+          </h2>
+          <p class="section-lead">
+            Agents send their model calls to Cardea Gateway instead of the
+            provider. The gateway authorizes and identifies the agent, checks
+            the call against your OPA policy rules, redacts personal data from
+            the prompt, records a trace in Cardea Cloud, and forwards it only if it is allowed.
+          </p>
+
+          <div class="panel mt-16 overflow-hidden" id="hiw">
+            <div
+              class="flex flex-wrap items-center justify-between gap-3 border-b border-ink-700 bg-ink-850 px-5 py-3 font-mono text-[11px]"
+            >
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span class="flex items-center gap-1.5 text-ink-50"
+                  ><span class="size-1.5 rounded-full bg-allow"></span>live
+                  traffic</span
+                >
+                <span class="text-ink-400"
+                  >allowed
+                  <span class="text-allow" data-hiw-count="allow">0</span></span
+                >
+                <span class="text-ink-400"
+                  >blocked
+                  <span class="text-deny" data-hiw-count="deny">0</span></span
+                >
+              </div>
+              <span class="text-[10px] tracking-widest text-ink-500 uppercase"
+                >sample data</span
+              >
+            </div>
+
+            <div class="overflow-x-auto">
+              <svg
+                viewBox="0 0 1000 480"
+                class="block w-full min-w-[720px] font-mono"
+                role="img"
+                aria-labelledby="hiw-title hiw-desc"
+              >
+                <title id="hiw-title">Cardea Gateway request flow</title>
+                <desc id="hiw-desc">
+                  Three agents send requests to Cardea Gateway. The gateway
+                  authorizes and identifies each agent, applies OPA policy
+                  rules, redacts personal information and sends a trace of the
+                  call to Cardea Cloud, then forwards allowed requests to
+                  Mistral AI, Anthropic or OpenRouter. Requests that break a
+                  policy rule are blocked at the gateway.
+                </desc>
+
+                <!-- column labels -->
+                <g class="fill-ink-500 text-[10px] tracking-widest uppercase">
+                  <text x="20" y="28">Hosts · agents</text>
+                  <text x="500" y="28" text-anchor="middle">Your network edge</text>
+                  <text x="980" y="28" text-anchor="end">LLM providers</text>
+                </g>
+
+                <!-- wires -->
+                <g class="fill-none stroke-ink-700" stroke-width="1.5">
+                  <path data-hiw-wire="a0" d="M180,90 C255,90 250,200 320,200" />
+                  <path data-hiw-wire="a1" d="M180,200 L320,200" />
+                  <path data-hiw-wire="a2" d="M180,310 C255,310 250,200 320,200" />
+                  <path data-hiw-wire="p0" d="M680,200 C750,200 745,90 820,90" />
+                  <path data-hiw-wire="p1" d="M680,200 L820,200" />
+                  <path data-hiw-wire="p2" d="M680,200 C750,200 745,310 820,310" />
+                </g>
+
+                <!-- agents -->
+                <g data-hiw-node="a0" class="hiw-node">
+                  <rect x="20" y="60" width="160" height="60" rx="8" />
+                  <text x="36" y="86" class="fill-ink-50 text-[13px]">claude-code</text>
+                  <text x="36" y="104" class="fill-ink-500 text-[11px]">host laptop-042</text>
+                </g>
+                <g data-hiw-node="a1" class="hiw-node">
+                  <rect x="20" y="170" width="160" height="60" rx="8" />
+                  <text x="36" y="196" class="fill-ink-50 text-[13px]">support-bot</text>
+                  <text x="36" y="214" class="fill-ink-500 text-[11px]">host k8s-prod-eu</text>
+                </g>
+                <g data-hiw-node="a2" class="hiw-node">
+                  <rect x="20" y="280" width="160" height="60" rx="8" />
+                  <text x="36" y="306" class="fill-ink-50 text-[13px]">build-bot</text>
+                  <text x="36" y="324" class="fill-ink-500 text-[11px]">host ci-runner-03</text>
+                </g>
+
+                <!-- gateway -->
+                <g data-hiw-node="gw" class="hiw-node hiw-gw">
+                  <rect x="320" y="50" width="360" height="300" rx="10" />
+                  <image href="assets/cardea-icon.svg" x="340" y="68" width="20" height="20" />
+                  <text x="368" y="83" class="fill-ink-50 font-sans text-[15px] font-semibold">Cardea Gateway</text>
+                  <text x="340" y="108" class="fill-ink-500 text-[11px]">eu-west · in your network</text>
+                </g>
+                <g class="text-[10px]">
+                  <circle cx="344" cy="146" r="4" class="hiw-pkt is-pii" />
+                  <text x="354" y="149" class="fill-ink-400">contains PII</text>
+                  <circle cx="444" cy="146" r="4" class="hiw-pkt" />
+                  <text x="454" y="149" class="fill-ink-400">clean</text>
+                  <circle cx="510" cy="146" r="4" class="hiw-pkt is-deny" />
+                  <text x="520" y="149" class="fill-ink-400">blocked by OPA</text>
+                </g>
+                <line x1="320" y1="200" x2="680" y2="200" class="stroke-ink-600" stroke-width="2" />
+                <g class="text-[10px]">
+                  <g data-hiw-stage="authorize" class="hiw-stage">
+                    <circle cx="372" cy="200" r="7" />
+                    <text x="372" y="228" text-anchor="middle">authorize</text>
+                  </g>
+                  <g data-hiw-stage="identify" class="hiw-stage">
+                    <circle cx="444" cy="200" r="7" />
+                    <text x="444" y="228" text-anchor="middle">identify</text>
+                  </g>
+                  <g data-hiw-stage="policy" class="hiw-stage">
+                    <circle cx="516" cy="200" r="7" />
+                    <text x="516" y="228" text-anchor="middle">policy<tspan x="516" dy="13">rules</tspan></text>
+                  </g>
+                  <g data-hiw-stage="redact" class="hiw-stage">
+                    <circle cx="588" cy="200" r="7" />
+                    <text x="588" y="228" text-anchor="middle">PII<tspan x="588" dy="13">redaction</tspan></text>
+                  </g>
+                  <g data-hiw-stage="audit" class="hiw-stage">
+                    <circle cx="660" cy="200" r="7" />
+                    <text x="660" y="228" text-anchor="middle">traces</text>
+                  </g>
+                </g>
+                <g class="text-[11px]">
+                  <text x="340" y="290" class="fill-ink-500">decision</text>
+                  <text x="340" y="312" data-hiw-verdict class="fill-ink-300">waiting for traffic…</text>
+                  <text x="340" y="330" data-hiw-rule class="fill-ink-500 text-[10.5px]"></text>
+                </g>
+
+                <!-- Cardea Cloud: traces -->
+                <path data-hiw-wire="cloud" d="M660,207 L660,404" class="fill-none stroke-ink-600" stroke-width="1.5" stroke-dasharray="3 4" />
+                <g data-hiw-node="cloud" class="hiw-node">
+                  <rect x="560" y="404" width="200" height="56" rx="8" />
+                  <text x="578" y="428" class="fill-ink-50 text-[13px]">Cardea Cloud</text>
+                  <text x="578" y="446" class="fill-ink-500 text-[11px]"><tspan data-hiw-traces>0</tspan> traces · EU</text>
+                </g>
+
+                <!-- providers -->
+                <g data-hiw-node="p0" class="hiw-node">
+                  <rect x="820" y="60" width="160" height="60" rx="8" />
+                  <text x="836" y="86" class="fill-ink-50 text-[13px]">Mistral AI</text>
+                  <text x="836" y="104" class="fill-ink-500 text-[11px]">api.mistral.ai</text>
+                </g>
+                <g data-hiw-node="p1" class="hiw-node">
+                  <rect x="820" y="170" width="160" height="60" rx="8" />
+                  <text x="836" y="196" class="fill-ink-50 text-[13px]">Anthropic</text>
+                  <text x="836" y="214" class="fill-ink-500 text-[11px]">api.anthropic.com</text>
+                </g>
+                <g data-hiw-node="p2" class="hiw-node">
+                  <rect x="820" y="280" width="160" height="60" rx="8" />
+                  <text x="836" y="306" class="fill-ink-50 text-[13px]">OpenRouter</text>
+                  <text x="836" y="324" class="fill-ink-500 text-[11px]">openrouter.ai</text>
+                </g>
+
+                <!-- packets are added here by site.js -->
+                <g data-hiw-packets></g>
+              </svg>
+            </div>
+
+            <!-- decision log -->
+            <div class="border-t border-ink-700 bg-ink-950">
+              <div class="overflow-x-auto">
+                <ol
+                  data-hiw-log
+                  class="min-w-[720px] divide-y divide-ink-850 font-mono text-[11.5px]"
+                  aria-live="off"
+                ></ol>
+              </div>
+            </div>
+          </div>
+
+          <ol
+            class="mt-14 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5"
+          >
+            <li class="border-t border-ink-700 pt-5">
+              <p class="font-mono text-xs text-keeper-400">01 · Authorize</p>
+              <p class="mt-2 font-medium text-ink-50">Only known callers get in</p>
+              <p class="mt-2 text-sm/6 text-ink-400">
+                Agents point their base URL at the gateway. Calls without a
+                valid credential are refused, and agent code stays the same.
+              </p>
+            </li>
+            <li class="border-t border-ink-700 pt-5">
+              <p class="font-mono text-xs text-keeper-400">02 · Identify</p>
+              <p class="mt-2 font-medium text-ink-50">Know who is calling</p>
+              <p class="mt-2 text-sm/6 text-ink-400">
+                Each call is tied to an agent, a session and a host, so every
+                decision has a name on it.
+              </p>
+            </li>
+            <li class="border-t border-ink-700 pt-5">
+              <p class="font-mono text-xs text-keeper-400">03 · Policy rules</p>
+              <p class="mt-2 font-medium text-ink-50">Decide with OPA</p>
+              <p class="mt-2 text-sm/6 text-ink-400">
+                Your Rego rules decide which agent may call which model and
+                tool, within which limits. A denied call never leaves your
+                network.
+              </p>
+            </li>
+            <li class="border-t border-ink-700 pt-5">
+              <p class="font-mono text-xs text-keeper-400">04 · PII redaction</p>
+              <p class="mt-2 font-medium text-ink-50">Strip personal data</p>
+              <p class="mt-2 text-sm/6 text-ink-400">
+                Names, emails, phone numbers and IBANs are replaced with
+                placeholders before the prompt reaches the provider.
+              </p>
+            </li>
+            <li class="border-t border-ink-700 pt-5">
+              <p class="font-mono text-xs text-keeper-400">05 · Traces</p>
+              <p class="mt-2 font-medium text-ink-50">Record, then forward</p>
+              <p class="mt-2 text-sm/6 text-ink-400">
+                Every decision is traced to Cardea Cloud, hosted in the EU,
+                for audit. Allowed calls go on to Mistral AI, Anthropic,
+                OpenRouter or another provider.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <!-- ───────────────────────── Agent map ───────────────────────── -->
       <section id="agent-map" class="border-t border-ink-800 bg-ink-900/40">
         <div
@@ -329,14 +570,11 @@
               Find every agent running in your organisation.
             </h2>
             <p class="section-lead">
-              Cardea builds the map of your agents automatically, from the
-              calls it sees. You know which agents run, where, and for which
-              team.
+              Cardea builds the map of your agents automatically, from the calls
+              it sees. You know which agents run, where, and for which team.
             </p>
           </div>
-          <dl
-            class="grid grid-cols-1 gap-x-10 gap-y-8 self-end sm:grid-cols-2"
-          >
+          <dl class="grid grid-cols-1 gap-x-10 gap-y-8 self-end sm:grid-cols-2">
             <div class="border-t border-ink-700 pt-5">
               <dt class="font-medium text-ink-50">Automatic inventory</dt>
               <dd class="mt-2 text-sm/6 text-ink-400">
@@ -361,8 +599,8 @@
             <div class="border-t border-ink-700 pt-5">
               <dt class="font-medium text-ink-50">Activity at a glance</dt>
               <dd class="mt-2 text-sm/6 text-ink-400">
-                See which hosts are busy, idle, or have calls denied in the
-                last minutes.
+                See which hosts are busy, idle, or have calls denied in the last
+                minutes.
               </dd>
             </div>
           </dl>
@@ -391,8 +629,8 @@
               </h3>
               <p class="mt-3 text-sm/6 text-ink-300">
                 Prompts and tool results can carry API keys, credentials or
-                customer records. Cardea detects them and blocks the call
-                before it reaches the model provider.
+                customer records. Cardea detects them and blocks the call before
+                it reaches the model provider.
               </p>
             </article>
             <article class="bg-ink-900 p-8">
@@ -401,9 +639,8 @@
                 See where the cost goes.
               </h3>
               <p class="mt-3 text-sm/6 text-ink-300">
-                Cardea measures tokens and calls by agent, session and host.
-                You can tell which agent, team or workflow drives your model
-                spend.
+                Cardea measures tokens and calls by agent, session and host. You
+                can tell which agent, team or workflow drives your model spend.
               </p>
             </article>
             <article class="bg-ink-900 p-8">
@@ -412,9 +649,9 @@
                 Block what needs to be blocked.
               </h3>
               <p class="mt-3 text-sm/6 text-ink-300">
-                Define which models and tools each agent may use, and set
-                usage limits. Cardea enforces your policies on every call and
-                refuses unidentified agents.
+                Define which models and tools each agent may use, and set usage
+                limits. Cardea enforces your policies on every call and refuses
+                unidentified agents.
               </p>
             </article>
             <article class="bg-ink-900 p-8">
@@ -667,9 +904,7 @@
                 ></span
                 >tool run by the agent</span
               >
-              <span class="ml-auto"
-                >Content is never stored.</span
-              >
+              <span class="ml-auto">Content is never stored.</span>
             </div>
           </div>
         </div>
@@ -692,8 +927,8 @@
               <span class="font-mono text-xs text-keeper-400">01</span>
               <h3 class="mt-3 font-semibold text-ink-50">Deploy Cardea</h3>
               <p class="mt-2 text-sm/6 text-ink-300">
-                On your own infrastructure, or use our service hosted in EU
-                data centres.
+                On your own infrastructure, or use our service hosted in EU data
+                centres.
               </p>
             </li>
             <li class="border-t border-ink-700 pt-6">
@@ -702,8 +937,8 @@
                 Register your agents
               </h3>
               <p class="mt-2 text-sm/6 text-ink-300">
-                Each agent gets its own credential. Your provider keys stay
-                with Cardea.
+                Each agent gets its own credential. Your provider keys stay with
+                Cardea.
               </p>
             </li>
             <li class="border-t border-ink-700 pt-6">
@@ -729,14 +964,12 @@
               Open source, built in France, hosted in the EU.
             </h2>
             <p class="section-lead">
-              Governance should not mean handing your traffic to another
-              third party. With Cardea, you choose where your data lives, and
-              it stays there.
+              Governance should not mean handing your traffic to another third
+              party. With Cardea, you choose where your data lives, and it stays
+              there.
             </p>
           </div>
-          <dl
-            class="grid grid-cols-1 gap-x-10 gap-y-8 self-end sm:grid-cols-2"
-          >
+          <dl class="grid grid-cols-1 gap-x-10 gap-y-8 self-end sm:grid-cols-2">
             <div class="border-t border-ink-700 pt-5">
               <dt class="font-medium text-ink-50">Open source</dt>
               <dd class="mt-2 text-sm/6 text-ink-400">
@@ -757,15 +990,14 @@
             <div class="border-t border-ink-700 pt-5">
               <dt class="font-medium text-ink-50">Self-hosted if you prefer</dt>
               <dd class="mt-2 text-sm/6 text-ink-400">
-                Deploy on your own cloud or on-premises, with the same
-                features.
+                Deploy on your own cloud or on-premises, with the same features.
               </dd>
             </div>
             <div class="border-t border-ink-700 pt-5">
               <dt class="font-medium text-ink-50">Built for regulated work</dt>
               <dd class="mt-2 text-sm/6 text-ink-400">
-                Supports the record-keeping required by the EU AI Act, GDPR
-                and DORA.
+                Supports the record-keeping required by the EU AI Act, GDPR and
+                DORA.
               </dd>
             </div>
           </dl>
@@ -908,6 +1140,11 @@
                 <a href="#platform" class="hover:text-ink-50">Platform</a>
               </li>
               <li>
+                <a href="#how-it-works" class="hover:text-ink-50"
+                  >How it works</a
+                >
+              </li>
+              <li>
                 <a href="#agent-map" class="hover:text-ink-50">Agent map</a>
               </li>
               <li>
@@ -922,7 +1159,11 @@
                 <a href="#sovereignty" class="hover:text-ink-50">Sovereignty</a>
               </li>
               <li>
-                <a href="https://github.com/cardeahq/cardea-gateway" class="hover:text-ink-50">GitHub</a>
+                <a
+                  href="https://github.com/cardeahq/cardea-gateway"
+                  class="hover:text-ink-50"
+                  >GitHub</a
+                >
               </li>
             </ul>
           </div>

@@ -505,3 +505,235 @@ async function submitPilot(e) {
 }
 
 document.getElementById("pilot-form")?.addEventListener("submit", submitPilot);
+
+// ───────────────────── How it works: gateway traffic ─────────────────────
+// Sample requests flow agent → Cardea Gateway → provider. Denied calls stop at the OPA stage.
+(() => {
+  const root = document.getElementById("hiw");
+  if (!root) return;
+  const svg = root.querySelector("svg");
+  const layer = root.querySelector("[data-hiw-packets]");
+  const log = root.querySelector("[data-hiw-log]");
+  const verdict = root.querySelector("[data-hiw-verdict]");
+  const ruleEl = root.querySelector("[data-hiw-rule]");
+  const counts = { allow: root.querySelector('[data-hiw-count="allow"]'), deny: root.querySelector('[data-hiw-count="deny"]') };
+  const tally = { allow: 0, deny: 0 };
+  const tracesEl = root.querySelector("[data-hiw-traces]");
+  const cloudWire = { path: root.querySelector('[data-hiw-wire="cloud"]') };
+  let traces = 1284;
+  const showTraces = () => (tracesEl.textContent = traces.toLocaleString("en"));
+  const NS = "http://www.w3.org/2000/svg";
+  const node = (k) => root.querySelector(`[data-hiw-node="${k}"]`);
+  const stage = (k) => root.querySelector(`[data-hiw-stage="${k}"]`);
+
+  const AGENT = ["claude-code", "support-bot", "build-bot"];
+  const PROVIDER = ["Mistral AI", "Anthropic", "OpenRouter"];
+  const SCENARIOS = [
+    { a: 0, p: 1, model: "claude-opus-5" },
+    { a: 1, p: 0, model: "mistral-large-latest", pii: ["email", "phone"] },
+    { a: 1, p: 1, model: "claude-sonnet-5", pii: ["name", "IBAN"] },
+    { a: 0, p: 2, model: "qwen/qwen3-coder", pii: ["email"] },
+    { a: 2, p: 2, model: "qwen/qwen3-coder" },
+    { a: 1, p: 1, model: "claude-sonnet-5" },
+    { a: 0, p: 0, model: "codestral-latest" },
+    { a: 1, p: 1, model: "claude-sonnet-5", deny: { status: 403, rule: "cardea.tools.allowed", reason: "tool shell_exec not allowed" } },
+    { a: 2, p: 2, model: "openai/gpt-5", deny: { status: 403, rule: "cardea.models.allowed", reason: "model not approved for build-bot" } },
+    { a: 0, p: 1, model: "claude-opus-5", deny: { status: 403, rule: "cardea.secrets.deny", reason: "tool result contains an AWS access key" } },
+    { a: 2, p: 0, model: "mistral-medium-latest", deny: { status: 429, rule: "cardea.limits.budget", reason: "daily token budget exceeded" } },
+  ];
+  const allowed = SCENARIOS.filter((s) => !s.deny);
+  const denied = SCENARIOS.filter((s) => s.deny);
+  let lastDeny = -1;
+  const nextScenario = () => {
+    if (Math.random() < 0.28) {
+      let i; do i = (Math.random() * denied.length) | 0; while (i === lastDeny && denied.length > 1);
+      lastDeny = i;
+      return denied[i];
+    }
+    return allowed[(Math.random() * allowed.length) | 0];
+  };
+
+  // Full route per agent/provider pair, for measuring packet positions.
+  const GW_IN = 320, GW_OUT = 680, STAGE_X = { authorize: 372, identify: 444, policy: 516, redact: 588, audit: 660 };
+  const routes = {};
+  const route = (a, p) => {
+    const key = `${a}${p}`;
+    if (routes[key]) return routes[key];
+    const aD = root.querySelector(`[data-hiw-wire="a${a}"]`).getAttribute("d");
+    const pD = root.querySelector(`[data-hiw-wire="p${p}"]`).getAttribute("d").replace(/^M[\d.,\s]+/, "");
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("d", `${aD} L${GW_OUT},200 ${pD}`);
+    path.setAttribute("fill", "none");
+    layer.appendChild(path);
+    const lenA = root.querySelector(`[data-hiw-wire="a${a}"]`).getTotalLength();
+    return (routes[key] = { path, lenA, total: path.getTotalLength(), at: (x) => lenA + (x - GW_IN) });
+  };
+
+  // A clock that only runs while the diagram is on screen and the tab is visible.
+  let onScreen = false, clock = 0, last = 0;
+  const tasks = new Set();
+  const frame = (t) => {
+    const dt = Math.min(t - last, 64);
+    last = t;
+    if (onScreen && !document.hidden) {
+      clock += dt;
+      for (const task of [...tasks]) {
+        const k = Math.min((clock - task.start) / task.dur, 1);
+        task.fn?.(k);
+        if (k >= 1) { tasks.delete(task); task.done(); }
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  const run = (dur, fn) => new Promise((done) => tasks.add({ start: clock, dur, fn, done }));
+  const wait = (ms) => run(ms);
+
+  const flash = (el, cls, ms) => { el.classList.add(cls); wait(ms).then(() => el.classList.remove(cls)); };
+  const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+
+  function packet(cls) {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("r", "5");
+    c.setAttribute("class", `hiw-pkt ${cls}`);
+    layer.appendChild(c);
+    return c;
+  }
+  function move(c, r, from, to, speed, onLen) {
+    const dur = Math.abs(to - from) / speed;
+    return run(dur, (k) => {
+      const len = from + (to - from) * ease(k);
+      const pt = r.path.getPointAtLength(len);
+      c.setAttribute("cx", pt.x);
+      c.setAttribute("cy", pt.y);
+      onLen?.(len);
+    });
+  }
+
+  const time = () => new Date().toTimeString().slice(0, 8);
+  function addLog(s, ts = time()) {
+    const d = s.deny;
+    const li = document.createElement("li");
+    li.className = `hiw-row${d ? " is-deny" : ""}`;
+    li.innerHTML = `<span class="text-ink-500">${ts}</span>`
+      + `<span class="text-ink-100">${AGENT[s.a]}</span>`
+      + (d
+        ? `<span class="truncate text-ink-300"><span class="text-deny">blocked</span> · ${d.reason} <span class="text-ink-500">· ${d.rule}</span></span>`
+        : `<span class="truncate text-ink-300">→ ${PROVIDER[s.p]} <span class="text-ink-500">· ${s.model}</span>`
+          + (s.pii ? ` <span class="text-alert">· PII redacted: ${s.pii.join(", ")}</span>` : "") + `</span>`)
+      + `<span class="text-right ${d ? "text-deny" : "text-allow"}">${d ? d.status + " deny" : "200 allow"}</span>`;
+    if (!reducedMotion) li.classList.add("rec-new");
+    log.prepend(li);
+    while (log.children.length > 5) log.lastElementChild.remove();
+  }
+  function decide(s) {
+    const d = s.deny;
+    tally[d ? "deny" : "allow"]++;
+    counts.allow.textContent = tally.allow;
+    counts.deny.textContent = tally.deny;
+    verdict.textContent = d ? `${d.status} deny · ${AGENT[s.a]}` : `allow · ${AGENT[s.a]} → ${PROVIDER[s.p]}`;
+    verdict.setAttribute("class", d ? "fill-deny" : "fill-allow");
+    ruleEl.textContent = d ? `rule ${d.rule}` : s.pii ? `rules passed · ${s.pii.length} PII redacted` : `rules passed · ${s.model}`;
+    addLog(s);
+    if (s.deny) trace(s);
+  }
+
+  // Every decision, allowed or denied, is traced to Cardea Cloud.
+  async function trace(s) {
+    flash(stage("audit"), s.deny ? "is-deny" : "is-on", 450);
+    const c = packet(`is-trace${s.deny ? " is-deny" : ""}`);
+    c.setAttribute("r", "3.5");
+    await move(c, cloudWire, 0, cloudWire.path.getTotalLength(), 0.3);
+    c.remove();
+    traces++;
+    showTraces();
+    flash(node("cloud"), s.deny ? "is-deny" : "is-allow", 500);
+  }
+
+  // PII is removed at the redaction stage, after the OPA rules: the packet turns clean and a "−n PII" tag floats off.
+  function redact(req, n) {
+    req.classList.remove("is-pii");
+    const tag = document.createElementNS(NS, "text");
+    tag.setAttribute("x", STAGE_X.redact);
+    tag.setAttribute("y", 184);
+    tag.setAttribute("text-anchor", "middle");
+    tag.setAttribute("class", "hiw-redact text-[11px]");
+    tag.textContent = `−${n} PII`;
+    layer.appendChild(tag);
+    wait(1100).then(() => tag.remove());
+  }
+
+  async function send(s) {
+    const r = route(s.a, s.p);
+    const speed = 0.34; // px per ms
+    const req = packet(s.pii ? "is-pii" : "");
+    flash(node(`a${s.a}`), "is-allow", 500);
+    const fired = new Set();
+    const lightStages = (len) => {
+      for (const [k, x] of Object.entries(STAGE_X)) {
+        if (s.deny && (k === "redact" || k === "audit")) continue;
+        if (fired.has(k) || len < r.at(x)) continue;
+        fired.add(k);
+        const scrub = k === "redact" && s.pii;
+        if (k !== "audit") flash(stage(k), scrub ? "is-pii" : "is-on", scrub ? 900 : 450);
+        if (scrub) redact(req, s.pii.length);
+        if (k === "audit") trace(s);
+      }
+    };
+    if (s.deny) {
+      const stop = r.at(STAGE_X.policy);
+      await move(req, r, 0, stop, speed, lightStages);
+      req.classList.add("is-deny");
+      flash(stage("policy"), "is-deny", 1400);
+      flash(node("gw"), "is-deny", 1400);
+      const burst = document.createElementNS(NS, "circle");
+      burst.setAttribute("cx", STAGE_X.policy); burst.setAttribute("cy", 200); burst.setAttribute("r", "8");
+      burst.setAttribute("class", "hiw-burst");
+      layer.appendChild(burst);
+      wait(800).then(() => burst.remove());
+      decide(s);
+      await wait(500);
+      await move(req, r, stop, 0, speed * 1.2);
+      flash(node(`a${s.a}`), "is-deny", 900);
+      req.remove();
+      return;
+    }
+    await move(req, r, 0, r.total, speed, lightStages);
+    flash(node(`p${s.p}`), "is-allow", 700);
+    req.remove();
+    decide(s);
+    await wait(350);
+    const res = packet("is-resp");
+    await move(res, r, r.total, 0, speed * 1.2);
+    flash(node(`a${s.a}`), "is-allow", 500);
+    res.remove();
+  }
+
+  // Seed the log so the panel is never empty.
+  const seed = [allowed[0], denied[0], allowed[1]];
+  const now = Date.now();
+  seed.forEach((s, i) => {
+    tally[s.deny ? "deny" : "allow"]++;
+    addLog(s, new Date(now - (seed.length - i) * 4000).toTimeString().slice(0, 8));
+  });
+  log.querySelectorAll(".rec-new").forEach((li) => li.classList.remove("rec-new"));
+  counts.allow.textContent = tally.allow;
+  counts.deny.textContent = tally.deny;
+  showTraces();
+
+  if (reducedMotion) {
+    const d = denied[0];
+    verdict.textContent = `${d.deny.status} deny · ${AGENT[d.a]}`;
+    verdict.setAttribute("class", "fill-deny");
+    ruleEl.textContent = `rule ${d.deny.rule}`;
+    stage("policy").classList.add("is-deny");
+    return;
+  }
+
+  new IntersectionObserver(([e]) => (onScreen = e.isIntersecting)).observe(svg);
+  requestAnimationFrame((t) => { last = t; frame(t); });
+  (async function loop() {
+    send(nextScenario());
+    await wait(1300 + Math.random() * 900);
+    loop();
+  })();
+})();

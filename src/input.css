@@ -353,3 +353,29 @@ svg [stroke="#1fae9c" i] { stroke: var(--color-keeper-500); }
 
 /* Code panels scroll inside themselves instead of widening the page. */
 .panel { min-width: 0; }
+
+/* How it works: gateway flow diagram */
+.hiw-node rect { fill: var(--color-ink-900); stroke: var(--color-ink-700); stroke-width: 1.5; transition: stroke 300ms, fill 300ms; }
+.hiw-gw rect { fill: var(--color-ink-850); }
+.hiw-node.is-allow rect { stroke: var(--color-keeper-400); }
+.hiw-node.is-deny rect { stroke: var(--color-deny); fill: var(--color-deny-bg); }
+.hiw-stage circle { fill: var(--color-ink-900); stroke: var(--color-ink-500); stroke-width: 1.5; transition: fill 200ms, stroke 200ms; }
+.hiw-stage text { fill: var(--color-ink-400); transition: fill 200ms; }
+.hiw-stage.is-on circle { fill: var(--color-keeper-400); stroke: var(--color-keeper-400); }
+.hiw-stage.is-on text { fill: var(--color-ink-50); }
+.hiw-stage.is-deny circle { fill: var(--color-deny); stroke: var(--color-deny); }
+.hiw-stage.is-deny text { fill: var(--color-deny); }
+.hiw-pkt { fill: var(--color-keeper-400); }
+.hiw-pkt.is-resp { fill: var(--color-allow); }
+.hiw-pkt.is-deny { fill: var(--color-deny); }
+.hiw-burst { fill: none; stroke: var(--color-deny); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: hiw-burst 700ms ease-out forwards; }
+@keyframes hiw-burst { from { transform: scale(0.6); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+.hiw-row { @apply grid grid-cols-[80px_130px_1fr_90px] items-center gap-4 px-5 py-2; }
+.hiw-row.is-deny { @apply bg-deny-bg/40; }
+.hiw-pkt.is-pii { fill: var(--color-alert); }
+.hiw-stage.is-pii circle { fill: var(--color-alert); stroke: var(--color-alert); }
+.hiw-stage.is-pii text { fill: var(--color-alert); }
+.hiw-redact { fill: var(--color-alert); animation: hiw-float 1.1s ease-out forwards; }
+@keyframes hiw-float { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-22px); opacity: 0; } }
+.hiw-pkt.is-trace { fill: var(--color-keeper-300); }
+.hiw-pkt.is-trace.is-deny { fill: var(--color-deny); }
