@@ -3,6 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self';
+               style-src 'self' 'unsafe-inline';
+               img-src 'self' data:;
+               font-src 'self';
+               connect-src 'self' https://api.web3forms.com;
+               object-src 'none';
+               base-uri 'self';
+               form-action 'self' https://api.web3forms.com"
+    />
     <title>Cardea — Observability and governance for AI agents</title>
     <meta
       name="description"
@@ -18,14 +30,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="assets/css/site.css" />
-    <script>
-      // Apply a saved theme choice before first paint.
-      try {
-        const t = localStorage.getItem("cardea-theme");
-        if (t === "light" || t === "dark")
-          document.documentElement.dataset.theme = t;
-      } catch {}
-    </script>
+    <script src="assets/js/theme.js"></script>
     <script src="assets/js/htmx.min.js" defer></script>
     <script src="assets/js/site.js" defer></script>
   </head>
@@ -347,7 +352,8 @@
             Agents send their model calls to Cardea Gateway instead of the
             provider. The gateway authorizes and identifies the agent, checks
             the call against your OPA policy rules, redacts personal data from
-            the prompt, records a trace in Cardea Cloud, and forwards it only if it is allowed.
+            the prompt, records a trace in Cardea Cloud, and forwards it only if
+            it is allowed.
           </p>
 
           <div class="panel mt-16 overflow-hidden" id="hiw">
@@ -393,43 +399,83 @@
                 <!-- column labels -->
                 <g class="fill-ink-500 text-[10px] tracking-widest uppercase">
                   <text x="20" y="28">Hosts · agents</text>
-                  <text x="500" y="28" text-anchor="middle">Your network edge</text>
+                  <text x="500" y="28" text-anchor="middle">
+                    Your network edge
+                  </text>
                   <text x="980" y="28" text-anchor="end">LLM providers</text>
                 </g>
 
                 <!-- wires -->
                 <g class="fill-none stroke-ink-700" stroke-width="1.5">
-                  <path data-hiw-wire="a0" d="M180,90 C255,90 250,200 320,200" />
+                  <path
+                    data-hiw-wire="a0"
+                    d="M180,90 C255,90 250,200 320,200"
+                  />
                   <path data-hiw-wire="a1" d="M180,200 L320,200" />
-                  <path data-hiw-wire="a2" d="M180,310 C255,310 250,200 320,200" />
-                  <path data-hiw-wire="p0" d="M680,200 C750,200 745,90 820,90" />
+                  <path
+                    data-hiw-wire="a2"
+                    d="M180,310 C255,310 250,200 320,200"
+                  />
+                  <path
+                    data-hiw-wire="p0"
+                    d="M680,200 C750,200 745,90 820,90"
+                  />
                   <path data-hiw-wire="p1" d="M680,200 L820,200" />
-                  <path data-hiw-wire="p2" d="M680,200 C750,200 745,310 820,310" />
+                  <path
+                    data-hiw-wire="p2"
+                    d="M680,200 C750,200 745,310 820,310"
+                  />
                 </g>
 
                 <!-- agents -->
                 <g data-hiw-node="a0" class="hiw-node">
                   <rect x="20" y="60" width="160" height="60" rx="8" />
-                  <text x="36" y="86" class="fill-ink-50 text-[13px]">claude-code</text>
-                  <text x="36" y="104" class="fill-ink-500 text-[11px]">host laptop-042</text>
+                  <text x="36" y="86" class="fill-ink-50 text-[13px]">
+                    claude-code
+                  </text>
+                  <text x="36" y="104" class="fill-ink-500 text-[11px]">
+                    host laptop-042
+                  </text>
                 </g>
                 <g data-hiw-node="a1" class="hiw-node">
                   <rect x="20" y="170" width="160" height="60" rx="8" />
-                  <text x="36" y="196" class="fill-ink-50 text-[13px]">support-bot</text>
-                  <text x="36" y="214" class="fill-ink-500 text-[11px]">host k8s-prod-eu</text>
+                  <text x="36" y="196" class="fill-ink-50 text-[13px]">
+                    support-bot
+                  </text>
+                  <text x="36" y="214" class="fill-ink-500 text-[11px]">
+                    host k8s-prod-eu
+                  </text>
                 </g>
                 <g data-hiw-node="a2" class="hiw-node">
                   <rect x="20" y="280" width="160" height="60" rx="8" />
-                  <text x="36" y="306" class="fill-ink-50 text-[13px]">build-bot</text>
-                  <text x="36" y="324" class="fill-ink-500 text-[11px]">host ci-runner-03</text>
+                  <text x="36" y="306" class="fill-ink-50 text-[13px]">
+                    build-bot
+                  </text>
+                  <text x="36" y="324" class="fill-ink-500 text-[11px]">
+                    host ci-runner-03
+                  </text>
                 </g>
 
                 <!-- gateway -->
                 <g data-hiw-node="gw" class="hiw-node hiw-gw">
                   <rect x="320" y="50" width="360" height="300" rx="10" />
-                  <image href="assets/cardea-icon.svg" x="340" y="68" width="20" height="20" />
-                  <text x="368" y="83" class="fill-ink-50 font-sans text-[15px] font-semibold">Cardea Gateway</text>
-                  <text x="340" y="108" class="fill-ink-500 text-[11px]">eu-west · in your network</text>
+                  <image
+                    href="assets/cardea-icon.svg"
+                    x="340"
+                    y="68"
+                    width="20"
+                    height="20"
+                  />
+                  <text
+                    x="368"
+                    y="83"
+                    class="fill-ink-50 font-sans text-[15px] font-semibold"
+                  >
+                    Cardea Gateway
+                  </text>
+                  <text x="340" y="108" class="fill-ink-500 text-[11px]">
+                    eu-west · in your network
+                  </text>
                 </g>
                 <g class="text-[10px]">
                   <circle cx="344" cy="146" r="4" class="hiw-pkt is-pii" />
@@ -437,9 +483,18 @@
                   <circle cx="444" cy="146" r="4" class="hiw-pkt" />
                   <text x="454" y="149" class="fill-ink-400">clean</text>
                   <circle cx="510" cy="146" r="4" class="hiw-pkt is-deny" />
-                  <text x="520" y="149" class="fill-ink-400">blocked by OPA</text>
+                  <text x="520" y="149" class="fill-ink-400">
+                    blocked by OPA
+                  </text>
                 </g>
-                <line x1="320" y1="200" x2="680" y2="200" class="stroke-ink-600" stroke-width="2" />
+                <line
+                  x1="320"
+                  y1="200"
+                  x2="680"
+                  y2="200"
+                  class="stroke-ink-600"
+                  stroke-width="2"
+                />
                 <g class="text-[10px]">
                   <g data-hiw-stage="authorize" class="hiw-stage">
                     <circle cx="372" cy="200" r="7" />
@@ -451,11 +506,17 @@
                   </g>
                   <g data-hiw-stage="policy" class="hiw-stage">
                     <circle cx="516" cy="200" r="7" />
-                    <text x="516" y="228" text-anchor="middle">policy<tspan x="516" dy="13">rules</tspan></text>
+                    <text x="516" y="228" text-anchor="middle">
+                      policy
+                      <tspan x="516" dy="13">rules</tspan>
+                    </text>
                   </g>
                   <g data-hiw-stage="redact" class="hiw-stage">
                     <circle cx="588" cy="200" r="7" />
-                    <text x="588" y="228" text-anchor="middle">PII<tspan x="588" dy="13">redaction</tspan></text>
+                    <text x="588" y="228" text-anchor="middle">
+                      PII
+                      <tspan x="588" dy="13">redaction</tspan>
+                    </text>
                   </g>
                   <g data-hiw-stage="audit" class="hiw-stage">
                     <circle cx="660" cy="200" r="7" />
@@ -464,33 +525,63 @@
                 </g>
                 <g class="text-[11px]">
                   <text x="340" y="290" class="fill-ink-500">decision</text>
-                  <text x="340" y="312" data-hiw-verdict class="fill-ink-300">waiting for traffic…</text>
-                  <text x="340" y="330" data-hiw-rule class="fill-ink-500 text-[10.5px]"></text>
+                  <text x="340" y="312" data-hiw-verdict class="fill-ink-300">
+                    waiting for traffic…
+                  </text>
+                  <text
+                    x="340"
+                    y="330"
+                    data-hiw-rule
+                    class="fill-ink-500 text-[10.5px]"
+                  ></text>
                 </g>
 
                 <!-- Cardea Cloud: traces -->
-                <path data-hiw-wire="cloud" d="M660,207 L660,404" class="fill-none stroke-ink-600" stroke-width="1.5" stroke-dasharray="3 4" />
+                <path
+                  data-hiw-wire="cloud"
+                  d="M660,207 L660,404"
+                  class="fill-none stroke-ink-600"
+                  stroke-width="1.5"
+                  stroke-dasharray="3 4"
+                />
                 <g data-hiw-node="cloud" class="hiw-node">
                   <rect x="560" y="404" width="200" height="56" rx="8" />
-                  <text x="578" y="428" class="fill-ink-50 text-[13px]">Cardea Cloud</text>
-                  <text x="578" y="446" class="fill-ink-500 text-[11px]"><tspan data-hiw-traces>0</tspan> traces · EU</text>
+                  <text x="578" y="428" class="fill-ink-50 text-[13px]">
+                    Cardea Cloud
+                  </text>
+                  <text x="578" y="446" class="fill-ink-500 text-[11px]">
+                    <tspan data-hiw-traces>0</tspan>
+                    traces · EU
+                  </text>
                 </g>
 
                 <!-- providers -->
                 <g data-hiw-node="p0" class="hiw-node">
                   <rect x="820" y="60" width="160" height="60" rx="8" />
-                  <text x="836" y="86" class="fill-ink-50 text-[13px]">Mistral AI</text>
-                  <text x="836" y="104" class="fill-ink-500 text-[11px]">api.mistral.ai</text>
+                  <text x="836" y="86" class="fill-ink-50 text-[13px]">
+                    Mistral AI
+                  </text>
+                  <text x="836" y="104" class="fill-ink-500 text-[11px]">
+                    api.mistral.ai
+                  </text>
                 </g>
                 <g data-hiw-node="p1" class="hiw-node">
                   <rect x="820" y="170" width="160" height="60" rx="8" />
-                  <text x="836" y="196" class="fill-ink-50 text-[13px]">Anthropic</text>
-                  <text x="836" y="214" class="fill-ink-500 text-[11px]">api.anthropic.com</text>
+                  <text x="836" y="196" class="fill-ink-50 text-[13px]">
+                    Anthropic
+                  </text>
+                  <text x="836" y="214" class="fill-ink-500 text-[11px]">
+                    api.anthropic.com
+                  </text>
                 </g>
                 <g data-hiw-node="p2" class="hiw-node">
                   <rect x="820" y="280" width="160" height="60" rx="8" />
-                  <text x="836" y="306" class="fill-ink-50 text-[13px]">OpenRouter</text>
-                  <text x="836" y="324" class="fill-ink-500 text-[11px]">openrouter.ai</text>
+                  <text x="836" y="306" class="fill-ink-50 text-[13px]">
+                    OpenRouter
+                  </text>
+                  <text x="836" y="324" class="fill-ink-500 text-[11px]">
+                    openrouter.ai
+                  </text>
                 </g>
 
                 <!-- packets are added here by site.js -->
@@ -515,7 +606,9 @@
           >
             <li class="border-t border-ink-700 pt-5">
               <p class="font-mono text-xs text-keeper-400">01 · Authorize</p>
-              <p class="mt-2 font-medium text-ink-50">Only known callers get in</p>
+              <p class="mt-2 font-medium text-ink-50">
+                Only known callers get in
+              </p>
               <p class="mt-2 text-sm/6 text-ink-400">
                 Agents point their base URL at the gateway. Calls without a
                 valid credential are refused, and agent code stays the same.
@@ -539,7 +632,9 @@
               </p>
             </li>
             <li class="border-t border-ink-700 pt-5">
-              <p class="font-mono text-xs text-keeper-400">04 · PII redaction</p>
+              <p class="font-mono text-xs text-keeper-400">
+                04 · PII redaction
+              </p>
               <p class="mt-2 font-medium text-ink-50">Strip personal data</p>
               <p class="mt-2 text-sm/6 text-ink-400">
                 Names, emails, phone numbers and IBANs are replaced with
@@ -550,9 +645,9 @@
               <p class="font-mono text-xs text-keeper-400">05 · Traces</p>
               <p class="mt-2 font-medium text-ink-50">Record, then forward</p>
               <p class="mt-2 text-sm/6 text-ink-400">
-                Every decision is traced to Cardea Cloud, hosted in the EU,
-                for audit. Allowed calls go on to Mistral AI, Anthropic,
-                OpenRouter or another provider.
+                Every decision is traced to Cardea Cloud, hosted in the EU, for
+                audit. Allowed calls go on to Mistral AI, Anthropic, OpenRouter
+                or another provider.
               </p>
             </li>
           </ol>
