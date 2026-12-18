@@ -25,9 +25,9 @@ Deploy the `public/` directory to any static host.
 | --- | --- |
 | `src/input.css` | Tailwind entry: theme tokens (ink / keeper palette), components, self-hosted fonts |
 | `public/index.html` | The page |
-| `public/partials/app-records.html` | Platform preview: live records view (HTMX-loaded) |
-| `public/partials/app-map.html` | Platform preview: honeycomb host map, one hexagon per host (HTMX-loaded) |
-| `public/assets/js/site.js` | Sample-record generator for the live view, tab sync, pilot-form fallback |
+| `public/partials/app-records.html` | Platform preview: audit log, one record per request through cardea-proxy (HTMX-loaded) |
+| `public/partials/app-usage.html` | Platform preview: token usage per day, agent and trigger (HTMX-loaded) |
+| `public/assets/js/site.js` | Hero sandbox animation, sample-record generators for the platform views, tab sync, pilot-form fallback |
 
 ## Sovereignty by construction
 
@@ -47,14 +47,17 @@ token so they switch too. Headings use `text-ink-50`, not `text-white`, for the 
 
 ## Hero animation
 
-The *how it works* diagram is an inline SVG in `index.html`, animated by `initFlow` in `site.js`.
-It follows a fixed script of calls (`SCRIPT`), pauses when off-screen or on the pause button, and renders
-a static state under `prefers-reduced-motion`.
+The hero diagram (`#hiw`) is an inline SVG in `index.html`: one agent session in a microVM, started from
+the CLI, a gRPC client or Slack, with cardea-proxy as its only route out. The *Hero: one sandboxed session*
+block in `site.js` animates it from a list of sample requests (`SCENARIOS`): allowed calls get a key from
+the vault at the proxy, rule violations stop at the proxy, and direct connections, host file reads and
+secret lookups fail inside the VM. It pauses when off-screen and renders a static state under
+`prefers-reduced-motion`.
 
 ## Platform views
 
-The platform window and the session trace show sample data. The live records are generated in
-`site.js`; the agent map's hosts are embedded as JSON in `public/partials/app-map.html`.
+The platform window and the session trace show sample data. The audit log and usage data are generated
+in `site.js`.
 
 ## To wire up before launch
 

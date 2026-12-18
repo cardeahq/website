@@ -51,86 +51,94 @@ document.addEventListener("htmx:beforeRequest", (e) => {
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ───────────────────── Platform preview: live records ─────────────────────
-// Sample records for the design preview.
+// ───────────────────── Platform preview: audit log ─────────────────────
+// Sample audit records for the design preview: one per request through cardea-proxy.
 
 const AGENTS = {
-  "build-bot":     { model: "claude-opus-5",    session: "header",     tools: ["Bash", "Read", "Edit", "Grep", "Glob"] },
-  "support-bot":   { model: "claude-sonnet-5",  session: "baggage",    tools: ["search_tickets", "get_customer", "draft_reply"] },
-  "claims-triage": { model: "claude-haiku-4-5", session: "body_field", tools: ["lookup_policy", "ocr_document", "flag_claim"] },
+  "build-bot": {
+    trigger: "github webhook",
+    calls: [
+      { kind: "LLM",  dest: "api.anthropic.com", what: "claude-opus-5",          key: "anthropic/prod" },
+      { kind: "MCP",  dest: "github-mcp",        what: "create_pull_request",    key: "github/build-bot" },
+      { kind: "MCP",  dest: "github-mcp",        what: "get_file_contents",      key: "github/build-bot" },
+      { kind: "HTTP", dest: "pypi.org",          what: "GET /simple/requests/",  key: null },
+    ],
+  },
+  "support-bot": {
+    trigger: "slack #support",
+    calls: [
+      { kind: "LLM", dest: "api.mistral.ai", what: "mistral-large-latest", key: "mistral/prod" },
+      { kind: "MCP", dest: "zendesk-mcp",    what: "search_tickets",       key: "zendesk/support" },
+      { kind: "MCP", dest: "zendesk-mcp",    what: "draft_reply",          key: "zendesk/support" },
+    ],
+  },
+  "claims-triage": {
+    trigger: "api",
+    calls: [
+      { kind: "LLM",  dest: "api.anthropic.com", what: "claude-haiku-4-5",   key: "anthropic/claims" },
+      { kind: "HTTP", dest: "policies.internal", what: "GET /v2/policies/…", key: "internal/claims-api" },
+      { kind: "MCP",  dest: "docs-mcp",          what: "ocr_document",       key: "docs/claims" },
+    ],
+  },
 };
-const STAGES = ["identification", "policies", "filtering", "rate_limiting", "tracing"];
-const STAGE_LABEL = { identification: "identify", policies: "policy", filtering: "filter", rate_limiting: "limit", tracing: "audit" };
+const STAGES = ["session", "rules", "key", "audit"];
+const STAGE_LABEL = { session: "session token", rules: "OPA rules", key: "add API key", audit: "audit" };
 const DENIALS = [
-  { agent: null,            stage: "identification", status: 401, message: "could not identify caller", reason: "no credential matches a registered agent" },
-  { agent: "support-bot",   stage: "filtering",      status: 403, message: "request denied",            reason: "tool result contains an IBAN (get_customer)" },
-  { agent: "build-bot",     stage: "filtering",      status: 403, message: "request denied",            reason: "tool result contains an AWS access key (Read .env)" },
-  { agent: "claims-triage", stage: "policies",       status: 403, message: "request denied",            reason: "claims policy: model not allowed for this agent" },
-  { agent: "build-bot",     stage: "rate_limiting",  status: 429, message: "rate limit exceeded",       reason: "per-agent quota 600 calls/10m" },
+  { agent: "build-bot",     kind: "MCP",  dest: "github-mcp",        what: "delete_repository",    status: 403, stage: "rules",   rule: "cardea.tools.allowed",   reason: "tool not allowed for build-bot" },
+  { agent: "build-bot",     kind: "HTTP", dest: "paste.example.net", what: "POST /",               status: 403, stage: "rules",   rule: "cardea.egress.domains",  reason: "domain not in allowlist" },
+  { agent: "support-bot",   kind: "LLM",  dest: "api.openai.com",    what: "gpt-5",                status: 403, stage: "rules",   rule: "cardea.models.allowed",  reason: "model not approved for support-bot" },
+  { agent: "claims-triage", kind: "MCP",  dest: "docs-mcp",          what: "export_all",           status: 403, stage: "rules",   rule: "cardea.tools.allowed",   reason: "tool not allowed for claims-triage" },
+  { agent: "support-bot",   kind: "LLM",  dest: "api.mistral.ai",    what: "mistral-large-latest", status: 401, stage: "session", rule: null,                     reason: "session token revoked: the session has ended" },
 ];
 
 const hex = (n) => Array.from({ length: n }, () => "0123456789abcdef"[(Math.random() * 16) | 0]).join("");
 const pick = (a) => a[(Math.random() * a.length) | 0];
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a));
 const sessions = {};
-const sessionFor = (agent) => (sessions[agent] ??= `${hex(8)}-${hex(4)}-${hex(4)}-${hex(4)}-${hex(12)}`);
+const sessionFor = (agent) => {
+  if (!sessions[agent] || Math.random() < 0.04) sessions[agent] = { id: hex(6), vm: `vm-${hex(6)}` };
+  return sessions[agent];
+};
 
 function makeRecord(t) {
-  const denied = Math.random() < 0.12;
-  if (denied) {
+  if (Math.random() < 0.12) {
     const d = pick(DENIALS);
     const idx = STAGES.indexOf(d.stage);
     return {
-      t, record: "request", call_id: `ak_${hex(16)}`, agent_id: d.agent,
-      model: d.agent ? AGENTS[d.agent].model : "claude-opus-5",
-      session: d.agent ? { id: sessionFor(d.agent), status: "claimed", source: AGENTS[d.agent].session } : { id: null, status: "absent", source: null },
-      tools: [], tokens: null, duration_us: rnd(180, 900),
-      outcome: { result: "denied", status: d.status, stage: d.stage, reason: d.reason },
-      stages: STAGES.map((name, i) => ({ name, decision: i < idx ? "allowed" : i === idx ? "denied" : "not_run", duration_us: i <= idx ? rnd(40, 400) : null })),
-      findings: d.stage === "filtering" ? ["secret_detected"] : [],
+      t, id: `req_${hex(12)}`, agent: d.agent, session: sessionFor(d.agent), trigger: AGENTS[d.agent].trigger,
+      kind: d.kind, dest: d.dest, what: d.what, key: null, tokens: null, duration_us: rnd(180, 900),
+      outcome: { result: "denied", status: d.status, stage: d.stage, rule: d.rule, reason: d.reason },
+      stages: STAGES.map((name, i) => ({ name, decision: name === "audit" ? "allowed" : i < idx ? "allowed" : i === idx ? "denied" : "not_run" })),
     };
   }
   const agent = pick(Object.keys(AGENTS));
-  const a = AGENTS[agent];
-  const isResponse = Math.random() < 0.5;
-  const tools = Array.from({ length: rnd(isResponse ? 0 : 1, 3) }, () => pick(a.tools));
+  const c = pick(AGENTS[agent].calls);
   return {
-    t, record: isResponse ? "response" : "request", call_id: `ak_${hex(16)}`, agent_id: agent, model: a.model,
-    session: { id: sessionFor(agent), status: "claimed", source: a.session },
-    tools, tokens: isResponse ? { sent: rnd(2000, 90000), received: rnd(40, 2400) } : null,
-    duration_us: isResponse ? rnd(600000, 9000000) : rnd(300, 1200),
-    first_byte_us: isResponse ? rnd(300000, 1800000) : null,
-    outcome: isResponse ? { result: "delivered", status: 200 } : { result: "forwarded" },
-    stages: isResponse
-      ? [{ name: "tracing", observation: "completed", duration_us: rnd(90, 400) }]
-      : STAGES.map((name) => ({ name, decision: "allowed", duration_us: rnd(30, 420) })),
-    stop_reason: isResponse ? (tools.length ? "tool_use" : "end_turn") : null,
-    findings: [],
+    t, id: `req_${hex(12)}`, agent, session: sessionFor(agent), trigger: AGENTS[agent].trigger,
+    kind: c.kind, dest: c.dest, what: c.what, key: c.key,
+    tokens: c.kind === "LLM" ? { sent: rnd(2000, 90000), received: rnd(40, 2400) } : null,
+    duration_us: c.kind === "LLM" ? rnd(600000, 9000000) : rnd(40000, 900000),
+    outcome: { result: "allowed", status: 200 },
+    stages: STAGES.map((name) => ({ name, decision: name === "key" && !c.key ? "not_run" : "allowed" })),
   };
 }
 
 const fmtTime = (d) => d.toISOString().slice(11, 23);
 const fmtDur = (us) => (us >= 1e6 ? `${(us / 1e6).toFixed(2)} s` : us >= 1000 ? `${(us / 1000).toFixed(1)} ms` : `${us} µs`);
 const fmtNum = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
-const isDenied = (r) => r.outcome.result === "denied" || r.outcome.result === "failed";
+const isDenied = (r) => r.outcome.result === "denied";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 function rowHTML(r) {
   const outcome = isDenied(r)
-    ? `<span class="text-deny">✕ ${r.outcome.status}</span> <span class="text-ink-400">${STAGE_LABEL[r.outcome.stage]}</span>`
-    : r.record === "response"
-      ? `<span class="text-allow">✓ ${r.outcome.status}</span> <span class="text-ink-500">delivered</span>`
-      : `<span class="text-allow">✓</span> <span class="text-ink-500">forwarded</span>`;
-  const tools = r.tools.length
-    ? r.tools.map((t) => `<span class="rounded bg-ink-800 px-1.5 py-0.5 text-ink-200">${t}</span>`).join(" ")
-    : `<span class="text-ink-600">—</span>`;
-  return `<tr class="rec-row ${isDenied(r) ? "bg-deny/[0.04]" : ""}" data-id="${r.call_id}" tabindex="0">
+    ? `<span class="text-deny">✕ ${r.outcome.status}</span> <span class="text-ink-400">${r.outcome.stage === "rules" ? "rule" : "token"}</span>`
+    : `<span class="text-allow">✓ ${r.outcome.status}</span> <span class="text-ink-500">sent</span>`;
+  return `<tr class="rec-row ${isDenied(r) ? "bg-deny/[0.04]" : ""}" data-id="${r.id}" tabindex="0">
     <td class="px-5 py-2 text-ink-500">${fmtTime(r.t)}</td>
-    <td class="py-2"><span class="${r.record === "request" ? "text-keeper-300" : "text-ink-300"}">${r.record === "request" ? "REQ" : "RES"}</span></td>
-    <td class="truncate py-2 ${r.agent_id ? "text-ink-100" : "text-deny"}">${r.agent_id ?? "unknown"}</td>
-    <td class="truncate py-2 text-ink-400">${r.call_id.slice(0, 11)}…</td>
-    <td class="truncate py-2">${tools}</td>
-    <td class="py-2 text-right text-ink-300">${r.tokens ? `${fmtNum(r.tokens.sent)} / ${fmtNum(r.tokens.received)}` : `<span class="text-ink-600">—</span>`}</td>
+    <td class="truncate py-2 text-ink-100">${r.agent}</td>
+    <td class="py-2"><span class="${r.kind === "LLM" ? "text-keeper-300" : "text-ink-300"}">${r.kind}</span></td>
+    <td class="truncate py-2"><span class="text-ink-200">${esc(r.dest)}</span> <span class="text-ink-500">${esc(r.what)}</span></td>
+    <td class="truncate py-2 text-ink-400">${r.key ? esc(r.key) : `<span class="text-ink-600">—</span>`}</td>
     <td class="py-2 text-right text-ink-300">${fmtDur(r.duration_us)}</td>
     <td class="truncate py-2 pr-5 pl-4">${outcome}</td>
   </tr>`;
@@ -138,38 +146,32 @@ function rowHTML(r) {
 
 function detailHTML(r) {
   const row = (k, v) => `<div class="flex justify-between gap-3 py-1"><dt class="text-ink-500">${k}</dt><dd class="truncate text-right text-ink-100">${v}</dd></div>`;
-  const stageColor = { allowed: "bg-allow", completed: "bg-allow", denied: "bg-deny", failed: "bg-deny", not_run: "bg-ink-700" };
-  const stages = r.stages.map((s) => {
-    const d = s.decision ?? s.observation;
-    return `<li class="flex items-center justify-between gap-2 py-1">
-      <span class="flex items-center gap-2"><span class="size-1.5 rounded-full ${stageColor[d]}"></span><span class="${d === "not_run" ? "text-ink-500" : "text-ink-200"}">${STAGE_LABEL[s.name]}</span></span>
-      <span class="${d === "denied" ? "text-deny" : "text-ink-500"}">${{ allowed: "passed", completed: "passed", denied: "blocked", failed: "failed", not_run: "skipped" }[d]}</span></li>`;
-  }).join("");
-  const tools = r.tools.length
-    ? `<p class="mt-5 text-[10px] tracking-widest text-ink-500 uppercase">${r.record === "response" ? "tools requested" : "tool results"}</p>
-       <ul class="mt-2 space-y-1.5">${r.tools.map((t) => `<li class="rounded border border-ink-800 bg-ink-950 px-2.5 py-1.5"><div class="flex justify-between"><span class="text-ink-100">${t}</span><span class="text-ink-500">${rnd(120, 9000)} B</span></div></li>`).join("")}</ul>`
-    : "";
+  const stageColor = { allowed: "bg-allow", denied: "bg-deny", not_run: "bg-ink-700" };
+  const stages = r.stages.map((s) => `<li class="flex items-center justify-between gap-2 py-1">
+      <span class="flex items-center gap-2"><span class="size-1.5 rounded-full ${stageColor[s.decision]}"></span><span class="${s.decision === "not_run" ? "text-ink-500" : "text-ink-200"}">${STAGE_LABEL[s.name]}</span></span>
+      <span class="${s.decision === "denied" ? "text-deny" : "text-ink-500"}">${{ allowed: "passed", denied: "blocked", not_run: "skipped" }[s.decision]}</span></li>`).join("");
   const reason = isDenied(r)
-    ? `<div class="mt-4 rounded border border-deny/30 bg-deny/10 p-2.5"><p class="text-[10px] tracking-widest text-deny uppercase">reason · operators only</p><p class="mt-1 text-ink-100">${esc(r.outcome.reason)}</p></div>`
+    ? `<div class="mt-4 rounded border border-deny/30 bg-deny/10 p-2.5"><p class="text-[10px] tracking-widest text-deny uppercase">reason · operators only</p><p class="mt-1 text-ink-100">${esc(r.outcome.reason)}</p>${r.outcome.rule ? `<p class="mt-1 text-ink-400">rule ${r.outcome.rule}</p>` : ""}</div>`
     : "";
   return `<div class="font-mono text-[11px]">
-    <div class="flex items-center justify-between"><span class="text-ink-500">${r.record}</span>
-      <span class="${isDenied(r) ? "text-deny" : "text-allow"}">${isDenied(r) ? "denied" : r.outcome.result}</span></div>
-    <p class="mt-1 truncate text-[13px] text-ink-50">${r.call_id}</p>
+    <div class="flex items-center justify-between"><span class="text-ink-500">${r.kind} request</span>
+      <span class="${isDenied(r) ? "text-deny" : "text-allow"}">${isDenied(r) ? "denied" : "allowed"}</span></div>
+    <p class="mt-1 truncate text-[13px] text-ink-50">${r.id}</p>
     ${reason}
     <dl class="mt-4 divide-y divide-ink-800">
-      ${row("agent", r.agent_id ?? '<span class="text-deny">unknown</span>')}
-      ${row("model", r.model)}
-      ${row("session", r.session.id ? `${r.session.id.slice(0, 8)}…` : '<span class="text-ink-500">absent</span>')}
-      ${row("time", fmtTime(r.t))}
+      ${row("agent", r.agent)}
+      ${row("session", r.session.id)}
+      ${row("vm", r.session.vm)}
+      ${row("started from", esc(r.trigger))}
+      ${row("destination", esc(r.dest))}
+      ${row(r.kind === "MCP" ? "tool" : r.kind === "LLM" ? "model" : "request", esc(r.what))}
+      ${row("key added", r.key ? `vault: ${esc(r.key)}` : '<span class="text-ink-500">none</span>')}
       ${r.tokens ? row("tokens", `${r.tokens.sent.toLocaleString("en")} → ${r.tokens.received.toLocaleString("en")}`) : ""}
-      ${r.first_byte_us ? row("first response", fmtDur(r.first_byte_us)) : ""}
-      
+      ${row("time", fmtTime(r.t))}
     </dl>
     <p class="mt-5 text-[10px] tracking-widest text-ink-500 uppercase">checks</p>
     <ul class="mt-1">${stages}</ul>
-    ${tools}
-    <p class="mt-5 text-[10px]/4 text-ink-600">No prompt, argument or result content is ever recorded.</p>
+    <p class="mt-5 text-[10px]/4 text-ink-600">No prompt, argument or result content is recorded.</p>
   </div>`;
 }
 
@@ -177,26 +179,26 @@ function initLiveRecords(root) {
   const tbody = root.querySelector("[data-rows]");
   const detail = root.querySelector("[data-detail]");
   const records = [];
-  const agents = new Set(["build-bot", "support-bot", "claims-triage", ""]);
+  const agents = new Set(Object.keys(AGENTS));
   let filter = "all";
   let live = true;
   let selected = null;
 
-  const visible = (r) => agents.has(r.agent_id ?? "") &&
+  const visible = (r) => agents.has(r.agent) &&
     (filter === "all" || (filter === "denied") === isDenied(r));
 
   function render() {
     const shown = records.filter(visible).slice(0, 16);
     tbody.innerHTML = shown.map(rowHTML).join("");
     if (selected) tbody.querySelector(`[data-id="${selected}"]`)?.setAttribute("aria-selected", "true");
-    const inAgents = records.filter((r) => agents.has(r.agent_id ?? ""));
+    const inAgents = records.filter((r) => agents.has(r.agent));
     root.querySelector('[data-count="all"]').textContent = inAgents.length;
     root.querySelector('[data-count="allowed"]').textContent = inAgents.filter((r) => !isDenied(r)).length;
     root.querySelector('[data-count="denied"]').textContent = inAgents.filter(isDenied).length;
   }
 
   function select(id) {
-    const r = records.find((x) => x.call_id === id);
+    const r = records.find((x) => x.id === id);
     if (!r) return;
     selected = id;
     detail.innerHTML = detailHTML(r);
@@ -208,7 +210,7 @@ function initLiveRecords(root) {
   for (let i = 0; i < 30; i++) records.push(makeRecord(new Date((t -= rnd(900, 2400)))));
   const firstDenied = records.find(isDenied) ?? records[0];
   render();
-  select(firstDenied.call_id);
+  select(firstDenied.id);
 
   const tick = () => {
     if (!root.isConnected) return clearInterval(timer);
@@ -245,73 +247,16 @@ function initLiveRecords(root) {
   tbody.addEventListener("mouseleave", () => { if (!live) toggle.click(); });
 }
 
-// ───────────────────── Platform preview: honeycomb host map ─────────────────────
-
-const HEX_SCALES = {
-  activity: { steps: [[0, "var(--hx-a0)"], [1, "var(--hx-a1)"], [40, "var(--hx-a2)"], [90, "var(--hx-a3)"], [150, "var(--hx-a4)"]], key: "calls", label: ["idle", "busy"] },
-  denials:  { steps: [[0, "var(--hx-a0)"], [1, "var(--hx-d1)"], [3, "var(--hx-d2)"], [6, "var(--hx-d3)"], [10, "var(--hx-d4)"]], key: "denied", label: ["0", "10+"] },
-};
-const hexColor = (scale, v) => scale.steps.reduce((c, [min, col]) => (v >= min ? col : c), scale.steps[0][1]);
-
-function initHexmap(root) {
-  const hosts = JSON.parse(root.querySelector("[data-hosts]").textContent);
-  const hexes = [...root.querySelectorAll(".hx")];
-  const detail = root.querySelector("[data-hexdetail]");
-  const legend = root.querySelector("[data-legend]");
-  let mode = "activity";
-
-  function paint() {
-    const scale = HEX_SCALES[mode];
-    hexes.forEach((el) => {
-      const h = hosts[el.dataset.i];
-      el.style.fill = h.unknown ? (mode === "denials" ? hexColor(scale, h.denied) : "var(--color-deny-bg)") : hexColor(scale, h[scale.key]);
-      el.style.stroke = h.unknown || (h.denied && mode === "activity") ? "var(--color-deny)" : "transparent";
-    });
-    legend.innerHTML = `<span>${scale.label[0]}</span>${scale.steps.map(([, c]) => `<span class="inline-block h-2 w-4 rounded-sm" style="background:${c}"></span>`).join("")}<span>${scale.label[1]}</span>`
-      + (mode === "activity" ? `<span class="ml-3 inline-block size-2.5 rounded-sm border border-deny"></span><span>has denials</span>` : "");
-  }
-
-  function show(i) {
-    const h = hosts[i];
-    hexes.forEach((el) => el.classList.toggle("is-selected", el.dataset.i == i));
-    const agents = h.agents.map((a) => `<li class="flex justify-between gap-3 rounded border border-ink-800 bg-ink-950 px-2.5 py-1.5">
-        <span class="${a.id === "unidentified" ? "text-deny" : "text-ink-100"}">${a.id}</span>
-        <span class="text-ink-400">${h.unknown ? "" : a.calls + " calls"}${a.denied ? ` · <span class="text-deny">${a.denied} denied</span>` : ""}</span></li>`).join("");
-    const row = (k, v) => `<div class="flex justify-between gap-3 py-1"><dt class="text-ink-500">${k}</dt><dd class="text-right text-ink-100">${v}</dd></div>`;
-    detail.innerHTML = `
-      <div class="flex items-center justify-between"><span class="text-ink-500">host</span>
-        <span class="${h.unknown ? "text-deny" : h.denied ? "text-alert" : "text-allow"}">${h.unknown ? "unknown" : h.denied ? "attention" : "healthy"}</span></div>
-      <p class="mt-1 text-[13px] text-ink-50">${h.host}</p>
-      ${h.reason ? `<div class="mt-4 rounded border border-deny/30 bg-deny/10 p-2.5"><p class="text-[10px] tracking-widest text-deny uppercase">last denial</p><p class="mt-1 text-ink-100">${h.reason}</p></div>` : ""}
-      <dl class="mt-4 divide-y divide-ink-800">
-        ${row("group", h.group)}${row("environment", h.env)}${row("gateway", h.gw)}
-        ${row("calls · 15m", h.unknown ? "—" : h.calls)}${row("denied · 15m", h.denied ? `<span class="text-deny">${h.denied}</span>` : "0")}${row("last seen", h.seen)}
-      </dl>
-      <p class="mt-5 text-[10px] tracking-widest text-ink-500 uppercase">agents on this host</p>
-      <ul class="mt-2 space-y-1.5">${agents}</ul>`;
-  }
-
-  root.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
-    mode = b.dataset.mode;
-    root.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    paint();
-  }));
-  root.addEventListener("click", (e) => { const hx = e.target.closest(".hx"); if (hx) show(hx.dataset.i); });
-  root.addEventListener("keydown", (e) => { const hx = e.target.closest(".hx"); if (hx && e.key === "Enter") show(hx.dataset.i); });
-  paint();
-  show(hosts.findIndex((h) => h.host === "10.4.2.19"));
-}
-
 // ───────────────────── Platform preview: token usage ─────────────────────
 
 const USAGE_SOURCES = [
-  { agent: "claude-code",   base: 1.6e6,  weekend: 0.12, hosts: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "12", "13", "14"].map((n) => `dev-${n}`) },
-  { agent: "opencode",      base: 0.9e6,  weekend: 0.1,  hosts: ["dev-02", "dev-06", "dev-10", "dev-14"] },
-  { agent: "build-bot",     base: 2.2e6,  weekend: 0.45, hosts: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `ci-runner-0${n}`) },
-  { agent: "review-bot",    base: 0.7e6,  weekend: 0.3,  hosts: ["ci-runner-01", "ci-runner-03", "ci-runner-05", "ci-runner-07"] },
-  { agent: "support-bot",   base: 0.55e6, weekend: 0.6,  hosts: ["support-7f9c", "support-2a1d", "support-b83e", "support-c0f4", "support-91aa", "support-e57b"] },
-  { agent: "claims-triage", base: 0.45e6, weekend: 0.15, hosts: ["claims-api-1", "claims-api-2", "claims-api-3"] },
-  { agent: "intake-bot",    base: 0.06e6, weekend: 0.5,  hosts: ["clinic-edge-01", "clinic-edge-02", "clinic-edge-03"] },
+  { agent: "claude-code",   base: 5.2e6, weekend: 0.12, triggers: ["chat ui", "slack #eng-help", "slack #platform", "api"] },
+  { agent: "opencode",      base: 1.8e6, weekend: 0.1,  triggers: ["chat ui", "slack #eng-help"] },
+  { agent: "build-bot",     base: 4.4e6, weekend: 0.45, triggers: ["github: api-server", "github: web-app", "github: infra", "github: mobile"] },
+  { agent: "review-bot",    base: 1.4e6, weekend: 0.3,  triggers: ["github: api-server", "github: web-app"] },
+  { agent: "support-bot",   base: 1.6e6, weekend: 0.6,  triggers: ["slack #support", "zendesk webhook"] },
+  { agent: "claims-triage", base: 1.3e6, weekend: 0.15, triggers: ["api"] },
+  { agent: "intake-bot",    base: 0.18e6, weekend: 0.5, triggers: ["chat ui"] },
 ];
 
 // Seeded, so the sample looks the same on every visit.
@@ -330,10 +275,10 @@ function makeUsage(days) {
   dates.forEach((date, d) => {
     const trend = 0.75 + (0.25 * d) / days;
     const weekend = date.getDay() % 6 === 0;
-    for (const src of USAGE_SOURCES) for (const host of src.hosts) {
+    for (const src of USAGE_SOURCES) for (const trigger of src.triggers) {
       const input = Math.round(src.base * trend * (weekend ? src.weekend : 1) * (0.5 + rand()));
       const output = Math.round(input * (0.02 + rand() * 0.03));
-      rows.push({ d, agent: src.agent, host, input, output, calls: Math.max(1, Math.round(input / 28000)) });
+      rows.push({ d, agent: src.agent, trigger, input, output, calls: Math.max(1, Math.round(input / 28000)) });
     }
   });
   return { dates, rows };
@@ -379,7 +324,7 @@ function initUsage(root) {
   const days = root.querySelector("[data-usage-days]");
   const readout = root.querySelector("[data-usage-readout]");
   let range = 14;
-  let sel = null; // { kind: "agent" | "host", id }
+  let sel = null; // { kind: "agent" | "trigger", id }
   let dayTotals = [], dayCalls = [], from = 0;
 
   const tok = (r) => r.input + r.output;
@@ -417,20 +362,20 @@ function initUsage(root) {
     showDay(range - 1);
 
     // Each list is cross-filtered by a selection in the other one.
-    const agentRows = sel?.kind === "host" ? shown : inRange;
+    const agentRows = sel?.kind === "trigger" ? shown : inRange;
     const agents = sumBy(agentRows, "agent");
     const agentTotal = agents.reduce((a, [, v]) => a + v, 0);
     root.querySelector("[data-usage-agents]").innerHTML = agents
       .map(([id, v]) => usageRowHTML("agent", id, v, agentTotal, agents[0][1], sel?.kind === "agent" && sel.id === id)).join("");
 
-    const hostRows = sel?.kind === "agent" ? shown : inRange;
-    const hosts = sumBy(hostRows, "host");
-    const hostTotal = hosts.reduce((a, [, v]) => a + v, 0);
-    const top = hosts.slice(0, 9);
-    const rest = hosts.slice(9);
-    root.querySelector("[data-usage-hosts]").innerHTML = top
-      .map(([id, v]) => usageRowHTML("host", id, v, hostTotal, hosts[0][1], sel?.kind === "host" && sel.id === id)).join("")
-      + (rest.length ? `<li class="px-2 py-1 text-ink-500">+ ${rest.length} more hosts · ${fmtTok(rest.reduce((a, [, v]) => a + v, 0))}</li>` : "");
+    const triggerRows = sel?.kind === "agent" ? shown : inRange;
+    const triggers = sumBy(triggerRows, "trigger");
+    const triggerTotal = triggers.reduce((a, [, v]) => a + v, 0);
+    const top = triggers.slice(0, 9);
+    const rest = triggers.slice(9);
+    root.querySelector("[data-usage-triggers]").innerHTML = top
+      .map(([id, v]) => usageRowHTML("trigger", id, v, triggerTotal, triggers[0][1], sel?.kind === "trigger" && sel.id === id)).join("")
+      + (rest.length ? `<li class="px-2 py-1 text-ink-500">+ ${rest.length} more · ${fmtTok(rest.reduce((a, [, v]) => a + v, 0))}</li>` : "");
   }
 
   root.addEventListener("click", (e) => {
@@ -452,11 +397,8 @@ function initUsage(root) {
 document.addEventListener("htmx:afterSettle", (e) => {
   const live = e.detail.target.querySelector("[data-live-records]");
   if (live) initLiveRecords(live);
-  const hexmap = e.detail.target.querySelector("[data-hexmap]");
-  if (hexmap) initHexmap(hexmap);
   const usage = e.detail.target.querySelector("[data-usage]");
   if (usage) initUsage(usage);
-  if (reducedMotion) e.detail.target.querySelectorAll(".map-flow").forEach((g) => g.remove());
 });
 
 // ───────────────────── Pilot form ─────────────────────
@@ -506,8 +448,9 @@ async function submitPilot(e) {
 
 document.getElementById("pilot-form")?.addEventListener("submit", submitPilot);
 
-// ───────────────────── How it works: gateway traffic ─────────────────────
-// Sample requests flow agent → Cardea Gateway → provider. Denied calls stop at the OPA stage.
+// ───────────────────── Hero: one sandboxed session ─────────────────────
+// Sample requests leave the microVM through cardea-proxy only. Direct connections, host
+// file reads and secret lookups fail inside the VM; requests that break a rule stop at the proxy.
 (() => {
   const root = document.getElementById("hiw");
   if (!root) return;
@@ -519,54 +462,52 @@ document.getElementById("pilot-form")?.addEventListener("submit", submitPilot);
   const counts = { allow: root.querySelector('[data-hiw-count="allow"]'), deny: root.querySelector('[data-hiw-count="deny"]') };
   const tally = { allow: 0, deny: 0 };
   const tracesEl = root.querySelector("[data-hiw-traces]");
-  const cloudWire = { path: root.querySelector('[data-hiw-wire="cloud"]') };
+  const wire = (k) => ({ path: root.querySelector(`[data-hiw-wire="${k}"]`) });
+  const cloudWire = wire("cloud");
+  const vaultWire = wire("vault");
   let traces = 1284;
   const showTraces = () => (tracesEl.textContent = traces.toLocaleString("en"));
   const NS = "http://www.w3.org/2000/svg";
   const node = (k) => root.querySelector(`[data-hiw-node="${k}"]`);
-  const stage = (k) => root.querySelector(`[data-hiw-stage="${k}"]`);
 
-  const AGENT = ["claude-code", "support-bot", "build-bot"];
-  const PROVIDER = ["Mistral AI", "Anthropic", "OpenRouter"];
+  const DEST = ["Anthropic", "GitHub", "pypi.org"];
+  const CLIENTS = 3;
   const SCENARIOS = [
-    { a: 0, p: 1, model: "claude-opus-5" },
-    { a: 1, p: 0, model: "mistral-large-latest", pii: ["email", "phone"] },
-    { a: 1, p: 1, model: "claude-sonnet-5", pii: ["name", "IBAN"] },
-    { a: 0, p: 2, model: "qwen/qwen3-coder", pii: ["email"] },
-    { a: 2, p: 2, model: "qwen/qwen3-coder" },
-    { a: 1, p: 1, model: "claude-sonnet-5" },
-    { a: 0, p: 0, model: "codestral-latest" },
-    { a: 1, p: 1, model: "claude-sonnet-5", deny: { status: 403, rule: "cardea.tools.allowed", reason: "tool shell_exec not allowed" } },
-    { a: 2, p: 2, model: "openai/gpt-5", deny: { status: 403, rule: "cardea.models.allowed", reason: "model not approved for build-bot" } },
-    { a: 0, p: 1, model: "claude-opus-5", deny: { status: 403, rule: "cardea.secrets.deny", reason: "tool result contains an AWS access key" } },
-    { a: 2, p: 0, model: "mistral-medium-latest", deny: { status: 429, rule: "cardea.limits.budget", reason: "daily token budget exceeded" } },
+    { kind: "llm",      p: 0, what: "POST /v1/messages · claude-opus-5",   key: "anthropic/prod" },
+    { kind: "mcp tool", p: 1, what: "create_pull_request",                 key: "github/build-bot" },
+    { kind: "http",     p: 2, what: "GET /simple/requests/" },
+    { kind: "llm",      p: 0, what: "POST /v1/messages · claude-sonnet-5", key: "anthropic/prod" },
+    { kind: "mcp tool", p: 1, what: "get_file_contents",                   key: "github/build-bot" },
+    { kind: "mcp tool", p: 1, what: "delete_repository",          deny: { status: 403, rule: "cardea.tools.allowed",  reason: "tool not allowed" } },
+    { kind: "http",     p: 1, what: "POST paste.example.net",     deny: { status: 403, rule: "cardea.egress.domains", reason: "domain not in allowlist" } },
+    { kind: "llm",      p: 1, what: "api.openai.com · gpt-5",     deny: { status: 403, rule: "cardea.models.allowed", reason: "model not approved" } },
+    { kind: "network",  vm: "net", what: "connect 203.0.113.7:443", reason: "no route except cardea-proxy" },
+    { kind: "file",     vm: "fs",  what: "open ~/.aws/credentials", reason: "host file system not mounted" },
+    { kind: "secret",   vm: "env", what: "read $ANTHROPIC_API_KEY",  reason: "not set: keys stay outside the VM" },
   ];
-  const allowed = SCENARIOS.filter((s) => !s.deny);
-  const denied = SCENARIOS.filter((s) => s.deny);
-  let lastDeny = -1;
+  const allowed = SCENARIOS.filter((s) => !s.deny && !s.vm);
+  const blocked = SCENARIOS.filter((s) => s.deny || s.vm);
+  let lastBlocked = -1;
   const nextScenario = () => {
-    if (Math.random() < 0.28) {
-      let i; do i = (Math.random() * denied.length) | 0; while (i === lastDeny && denied.length > 1);
-      lastDeny = i;
-      return denied[i];
+    if (Math.random() < 0.34) {
+      let i; do i = (Math.random() * blocked.length) | 0; while (i === lastBlocked && blocked.length > 1);
+      lastBlocked = i;
+      return blocked[i];
     }
     return allowed[(Math.random() * allowed.length) | 0];
   };
 
-  // Full route per agent/provider pair, for measuring packet positions.
-  const GW_IN = 320, GW_OUT = 680, STAGE_X = { authorize: 372, identify: 444, policy: 516, redact: 588, audit: 660 };
+  // Full route per destination, from the agent through the proxy, for measuring packet positions.
+  const AGENT_OUT = 460, PROXY_IN = 720, KEY_AT = 785, PROXY_OUT = 862;
   const routes = {};
-  const route = (a, p) => {
-    const key = `${a}${p}`;
-    if (routes[key]) return routes[key];
-    const aD = root.querySelector(`[data-hiw-wire="a${a}"]`).getAttribute("d");
+  const route = (p) => {
+    if (routes[p]) return routes[p];
     const pD = root.querySelector(`[data-hiw-wire="p${p}"]`).getAttribute("d").replace(/^M[\d.,\s]+/, "");
     const path = document.createElementNS(NS, "path");
-    path.setAttribute("d", `${aD} L${GW_OUT},200 ${pD}`);
+    path.setAttribute("d", `M${AGENT_OUT},200 L${PROXY_OUT},200 ${pD}`);
     path.setAttribute("fill", "none");
     layer.appendChild(path);
-    const lenA = root.querySelector(`[data-hiw-wire="a${a}"]`).getTotalLength();
-    return (routes[key] = { path, lenA, total: path.getTotalLength(), at: (x) => lenA + (x - GW_IN) });
+    return (routes[p] = { path, total: path.getTotalLength(), at: (x) => x - AGENT_OUT });
   };
 
   // A clock that only runs while the diagram is on screen and the tab is visible.
@@ -608,38 +549,61 @@ document.getElementById("pilot-form")?.addEventListener("submit", submitPilot);
       onLen?.(len);
     });
   }
+  function burst(x, y) {
+    const b = document.createElementNS(NS, "circle");
+    b.setAttribute("cx", x); b.setAttribute("cy", y); b.setAttribute("r", "8");
+    b.setAttribute("class", "hiw-burst");
+    layer.appendChild(b);
+    wait(800).then(() => b.remove());
+  }
+  function tag(x, y, text) {
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", x);
+    t.setAttribute("y", y);
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("class", "hiw-tag text-[11px]");
+    t.textContent = text;
+    layer.appendChild(t);
+    wait(1100).then(() => t.remove());
+  }
 
   const time = () => new Date().toTimeString().slice(0, 8);
   function addLog(s, ts = time()) {
-    const d = s.deny;
+    const bad = s.deny || s.vm;
     const li = document.createElement("li");
-    li.className = `hiw-row${d ? " is-deny" : ""}`;
+    li.className = `hiw-row${bad ? " is-deny" : ""}`;
+    const body = s.vm
+      ? `<span class="text-deny">failed in the VM</span> · ${s.what} <span class="text-ink-500">· ${s.reason}</span>`
+      : s.deny
+        ? `<span class="text-deny">blocked</span> · ${s.what} <span class="text-ink-500">· ${s.deny.reason} · ${s.deny.rule}</span>`
+        : `→ ${DEST[s.p]} · ${s.what}` + (s.key ? ` <span class="text-alert">· key ${s.key}</span>` : ` <span class="text-ink-500">· no key</span>`);
+    const status = s.vm ? { fs: "ENOENT", env: "unset", net: "dropped" }[s.vm] : s.deny ? `${s.deny.status} deny` : "200 allow";
     li.innerHTML = `<span class="text-ink-500">${ts}</span>`
-      + `<span class="text-ink-100">${AGENT[s.a]}</span>`
-      + (d
-        ? `<span class="truncate text-ink-300"><span class="text-deny">blocked</span> · ${d.reason} <span class="text-ink-500">· ${d.rule}</span></span>`
-        : `<span class="truncate text-ink-300">→ ${PROVIDER[s.p]} <span class="text-ink-500">· ${s.model}</span>`
-          + (s.pii ? ` <span class="text-alert">· PII redacted: ${s.pii.join(", ")}</span>` : "") + `</span>`)
-      + `<span class="text-right ${d ? "text-deny" : "text-allow"}">${d ? d.status + " deny" : "200 allow"}</span>`;
+      + `<span class="text-ink-100">${s.kind}</span>`
+      + `<span class="truncate text-ink-300">${body}</span>`
+      + `<span class="text-right ${bad ? "text-deny" : "text-allow"}">${status}</span>`;
     if (!reducedMotion) li.classList.add("rec-new");
     log.prepend(li);
     while (log.children.length > 5) log.lastElementChild.remove();
   }
-  function decide(s) {
-    const d = s.deny;
-    tally[d ? "deny" : "allow"]++;
+  function count(s) {
+    tally[s.deny || s.vm ? "deny" : "allow"]++;
     counts.allow.textContent = tally.allow;
     counts.deny.textContent = tally.deny;
-    verdict.textContent = d ? `${d.status} deny · ${AGENT[s.a]}` : `allow · ${AGENT[s.a]} → ${PROVIDER[s.p]}`;
-    verdict.setAttribute("class", d ? "fill-deny" : "fill-allow");
-    ruleEl.textContent = d ? `rule ${d.rule}` : s.pii ? `rules passed · ${s.pii.length} PII redacted` : `rules passed · ${s.model}`;
+  }
+  function decide(s) {
+    count(s);
+    if (!s.vm) {
+      const d = s.deny;
+      verdict.textContent = d ? `${d.status} deny` : `allow → ${DEST[s.p]}`;
+      verdict.setAttribute("class", d ? "fill-deny" : "fill-allow");
+      ruleEl.textContent = d ? d.rule : s.key ? `key: ${s.key}` : "no key needed";
+    }
     addLog(s);
-    if (s.deny) trace(s);
   }
 
-  // Every decision, allowed or denied, is traced to Cardea Cloud.
+  // Every request the proxy sees, allowed or denied, is sent to Cardea Cloud as an audit event.
   async function trace(s) {
-    flash(stage("audit"), s.deny ? "is-deny" : "is-on", 450);
     const c = packet(`is-trace${s.deny ? " is-deny" : ""}`);
     c.setAttribute("r", "3.5");
     await move(c, cloudWire, 0, cloudWire.path.getTotalLength(), 0.3);
@@ -649,83 +613,95 @@ document.getElementById("pilot-form")?.addEventListener("submit", submitPilot);
     flash(node("cloud"), s.deny ? "is-deny" : "is-allow", 500);
   }
 
-  // PII is removed at the redaction stage, after the OPA rules: the packet turns clean and a "−n PII" tag floats off.
-  function redact(req, n) {
-    req.classList.remove("is-pii");
-    const tag = document.createElementNS(NS, "text");
-    tag.setAttribute("x", STAGE_X.redact);
-    tag.setAttribute("y", 184);
-    tag.setAttribute("text-anchor", "middle");
-    tag.setAttribute("class", "hiw-redact text-[11px]");
-    tag.textContent = `−${n} PII`;
-    layer.appendChild(tag);
-    wait(1100).then(() => tag.remove());
+  // The key comes up from the vault and joins the request at the inject stage, outside the VM.
+  async function fetchKey() {
+    flash(node("vault"), "is-allow", 600);
+    const k = packet("is-key");
+    k.setAttribute("r", "3.5");
+    await move(k, vaultWire, 0, vaultWire.path.getTotalLength(), 0.9);
+    k.remove();
+  }
+
+  // Attempts that never reach the proxy: the VM has no other route and no host files.
+  async function failInVM(s) {
+    const w = wire(s.vm);
+    const len = w.path.getTotalLength();
+    const req = packet("");
+    flash(node("a0"), "is-allow", 400);
+    await move(req, w, 0, len, 0.22);
+    req.classList.add("is-deny");
+    const end = w.path.getPointAtLength(len);
+    burst(end.x, end.y);
+    flash(node(s.vm === "net" ? "vm" : s.vm), "is-deny", 1200);
+    decide(s);
+    await wait(400);
+    await move(req, w, len, 0, 0.3);
+    flash(node("a0"), "is-deny", 900);
+    req.remove();
   }
 
   async function send(s) {
-    const r = route(s.a, s.p);
-    const speed = 0.34; // px per ms
-    const req = packet(s.pii ? "is-pii" : "");
-    flash(node(`a${s.a}`), "is-allow", 500);
-    const fired = new Set();
-    const lightStages = (len) => {
-      for (const [k, x] of Object.entries(STAGE_X)) {
-        if (s.deny && (k === "redact" || k === "audit")) continue;
-        if (fired.has(k) || len < r.at(x)) continue;
-        fired.add(k);
-        const scrub = k === "redact" && s.pii;
-        if (k !== "audit") flash(stage(k), scrub ? "is-pii" : "is-on", scrub ? 900 : 450);
-        if (scrub) redact(req, s.pii.length);
-        if (k === "audit") trace(s);
+    if (s.vm) return failInVM(s);
+    const r = route(s.p);
+    const speed = 0.3; // px per ms
+    const req = packet("");
+    flash(node(`c${(Math.random() * CLIENTS) | 0}`), "is-allow", 600);
+    flash(node("a0"), "is-allow", 500);
+    let entered = false, keyed = false;
+    const atProxy = (len) => {
+      if (!entered && len >= r.at(PROXY_IN)) {
+        entered = true;
+        flash(node("gw"), "is-allow", 600);
+        if (s.key) fetchKey();
+      }
+      if (s.key && !keyed && len >= r.at(KEY_AT)) {
+        keyed = true;
+        req.classList.add("is-key");
+        tag(KEY_AT, 160, "+ key");
+        trace(s);
       }
     };
     if (s.deny) {
-      const stop = r.at(STAGE_X.policy);
-      await move(req, r, 0, stop, speed, lightStages);
+      const stop = r.at(KEY_AT - 20);
+      await move(req, r, 0, stop, speed, atProxy);
       req.classList.add("is-deny");
-      flash(stage("policy"), "is-deny", 1400);
       flash(node("gw"), "is-deny", 1400);
-      const burst = document.createElementNS(NS, "circle");
-      burst.setAttribute("cx", STAGE_X.policy); burst.setAttribute("cy", 200); burst.setAttribute("r", "8");
-      burst.setAttribute("class", "hiw-burst");
-      layer.appendChild(burst);
-      wait(800).then(() => burst.remove());
+      burst(KEY_AT - 20, 200);
       decide(s);
+      trace(s);
       await wait(500);
       await move(req, r, stop, 0, speed * 1.2);
-      flash(node(`a${s.a}`), "is-deny", 900);
+      flash(node("a0"), "is-deny", 900);
       req.remove();
       return;
     }
-    await move(req, r, 0, r.total, speed, lightStages);
+    await move(req, r, 0, r.total, speed, atProxy);
+    if (!s.key) trace(s);
     flash(node(`p${s.p}`), "is-allow", 700);
     req.remove();
     decide(s);
     await wait(350);
     const res = packet("is-resp");
     await move(res, r, r.total, 0, speed * 1.2);
-    flash(node(`a${s.a}`), "is-allow", 500);
+    flash(node("a0"), "is-allow", 500);
     res.remove();
   }
 
   // Seed the log so the panel is never empty.
-  const seed = [allowed[0], denied[0], allowed[1]];
+  const seed = [allowed[0], blocked[0], blocked[blocked.length - 1], allowed[1]];
   const now = Date.now();
   seed.forEach((s, i) => {
-    tally[s.deny ? "deny" : "allow"]++;
+    count(s);
     addLog(s, new Date(now - (seed.length - i) * 4000).toTimeString().slice(0, 8));
   });
   log.querySelectorAll(".rec-new").forEach((li) => li.classList.remove("rec-new"));
-  counts.allow.textContent = tally.allow;
-  counts.deny.textContent = tally.deny;
   showTraces();
 
   if (reducedMotion) {
-    const d = denied[0];
-    verdict.textContent = `${d.deny.status} deny · ${AGENT[d.a]}`;
+    const d = blocked[0];
+    verdict.textContent = `${d.deny.status} deny`;
     verdict.setAttribute("class", "fill-deny");
-    ruleEl.textContent = `rule ${d.deny.rule}`;
-    stage("policy").classList.add("is-deny");
+    ruleEl.textContent = d.deny.rule;
     return;
   }
 
@@ -733,7 +709,7 @@ document.getElementById("pilot-form")?.addEventListener("submit", submitPilot);
   requestAnimationFrame((t) => { last = t; frame(t); });
   (async function loop() {
     send(nextScenario());
-    await wait(1300 + Math.random() * 900);
+    await wait(1500 + Math.random() * 900);
     loop();
   })();
 })();
