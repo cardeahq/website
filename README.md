@@ -54,6 +54,14 @@ the vault at the proxy, rule violations stop at the proxy, and direct connection
 secret lookups fail inside the VM. It pauses when off-screen and renders a static state under
 `prefers-reduced-motion`.
 
+## Demo recording
+
+`public/assets/demo/cardea-security-reviewer.gif` is a [VHS](https://github.com/charmbracelet/vhs) recording of the
+Cardea CLI (define the `security-reviewer` agent, validate, push, run). It is recorded against a local control
+plane with the fake runtime, so the agent's output is scripted; the caption under it on the page says so.
+Re-record it with the demo scripts (`record.sh`, which builds the stack and runs the generated tape), then copy
+the GIF here.
+
 ## Platform views
 
 The platform window and the session trace show sample data. The audit log and usage data are generated
