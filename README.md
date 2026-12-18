@@ -56,11 +56,14 @@ secret lookups fail inside the VM. It pauses when off-screen and renders a stati
 
 ## Demo recording
 
-`public/assets/demo/cardea-security-reviewer.gif` is a [VHS](https://github.com/charmbracelet/vhs) recording of the
+`public/assets/demo/cardea-security-reviewer.mp4` is a [VHS](https://github.com/charmbracelet/vhs) recording of the
 Cardea CLI (define the `security-reviewer` agent, validate, push, run). It is recorded against a local control
 plane with the fake runtime, so the agent's output is scripted; the caption under it on the page says so.
 Re-record it with the demo scripts (`record.sh`, which builds the stack and runs the generated tape), then copy
-the GIF here.
+the MP4 here with `ffmpeg -i in.mp4 -c copy -movflags +faststart cardea-security-reviewer.mp4` (moves the index to the
+front so playback starts before the download ends). The poster is a late frame: `ffmpeg -ss 100 -i cardea-security-reviewer.mp4
+-frames:v 1 -q:v 4 cardea-security-reviewer-poster.jpg`. The video plays muted while it is on screen and pauses when it
+leaves; with `prefers-reduced-motion` it does not autoplay.
 
 ## Platform views
 

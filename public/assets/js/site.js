@@ -713,3 +713,20 @@ document.getElementById("pilot-form")?.addEventListener("submit", submitPilot);
     loop();
   })();
 })();
+
+/* ── Demo video: play muted while on screen, pause when it leaves ── */
+(function () {
+  const video = document.querySelector("[data-demo-video]");
+  if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let userPaused = false;
+  video.addEventListener("pause", () => { if (!video.dataset.auto) userPaused = true; delete video.dataset.auto; });
+  video.addEventListener("play", () => { userPaused = false; });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      if (!userPaused && video.paused) video.play().catch(() => {});
+    } else if (!video.paused) {
+      video.dataset.auto = "1";
+      video.pause();
+    }
+  }, { threshold: 0.5 }).observe(video);
+})();

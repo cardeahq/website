@@ -470,15 +470,22 @@
             <div
               class="overflow-hidden rounded-xl border border-ink-700 bg-[#1e1e2e] shadow-2xl shadow-black/30"
             >
-              <img
-                src="assets/demo/cardea-security-reviewer.gif"
+              <video
+                data-demo-video
+                src="assets/demo/cardea-security-reviewer.mp4"
+                poster="assets/demo/cardea-security-reviewer-poster.jpg"
                 width="1440"
                 height="900"
-                loading="lazy"
-                decoding="async"
+                muted
+                loop
+                playsinline
+                controls
+                preload="metadata"
                 class="block h-auto w-full"
-                alt="Terminal recording. The user writes security-reviewer.yaml, an agent whose harness is Claude Code with read-only tools and the code-review-readonly policy. They validate it and push it with cardea agent validate and cardea agent push, list agents and versions, then run cardea run security-reviewer --env GIT_REF=feat/login. A sandbox is created and the agent reports four findings: two high (SQL injection in api/users.go, JWT accepted with alg=none), one medium (golang.org/x/net affected by CVE-2023-44487) and one low (missing Content-Security-Policy header). cardea ls lists the sandbox with exit code 0."
-              />
+                aria-label="Terminal recording. The user writes security-reviewer.yaml, an agent whose harness is Claude Code with read-only tools and the code-review-readonly policy. They validate it and push it with cardea agent validate and cardea agent push, list agents and versions, then run cardea run security-reviewer --env GIT_REF=feat/login. A sandbox is created and the agent reports four findings: two high (SQL injection in api/users.go, JWT accepted with alg=none), one medium (golang.org/x/net affected by CVE-2023-44487) and one low (missing Content-Security-Policy header). cardea ls lists the sandbox with exit code 0."
+              >
+                <a href="assets/demo/cardea-security-reviewer.mp4">Download the recording (MP4)</a>
+              </video>
             </div>
             <figcaption class="mt-4 text-center font-mono text-[11px] text-ink-500">
               Recorded against a local control plane with the development
