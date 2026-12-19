@@ -23,7 +23,7 @@ Deploy the `public/` directory to any static host.
 
 | Path | What it is |
 | --- | --- |
-| `src/input.css` | Tailwind entry: theme tokens (ink / keeper palette), components, self-hosted fonts |
+| `src/input.css` | Tailwind entry: theme tokens (ink / keeper / signal palette), 12-column section grid, components, self-hosted fonts |
 | `public/index.html` | The page |
 | `public/partials/app-records.html` | Platform preview: audit log, one record per request through cardea-proxy (HTMX-loaded) |
 | `public/partials/app-usage.html` | Platform preview: token usage per day, agent and trigger (HTMX-loaded) |
@@ -31,7 +31,7 @@ Deploy the `public/` directory to any static host.
 
 ## Sovereignty by construction
 
-Fonts (Inter, Cormorant SC, JetBrains Mono) and htmx are vendored from npm into `public/assets/`.
+Fonts (Archivo, JetBrains Mono) and htmx are vendored from npm into `public/assets/`.
 The page loads nothing from third-party origins and sets no cookies. The only outbound request
 is the pilot form, and only when a visitor submits it. Keep it that way: no Google Fonts, CDNs
 or analytics snippets.
@@ -56,14 +56,16 @@ secret lookups fail inside the VM. It pauses when off-screen and renders a stati
 
 ## Demo recording
 
-`public/assets/demo/cardea-security-reviewer.mp4` is a [VHS](https://github.com/charmbracelet/vhs) recording of the
-Cardea CLI (define the `security-reviewer` agent, validate, push, run). It is recorded against a local control
-plane with the fake runtime, so the agent's output is scripted; the caption under it on the page says so.
-Re-record it with the demo scripts (`record.sh`, which builds the stack and runs the generated tape), then copy
-the MP4 here with `ffmpeg -i in.mp4 -c copy -movflags +faststart cardea-security-reviewer.mp4` (moves the index to the
-front so playback starts before the download ends). The poster is a late frame: `ffmpeg -ss 100 -i cardea-security-reviewer.mp4
--frames:v 1 -q:v 4 cardea-security-reviewer-poster.jpg`. The video plays muted while it is on screen and pauses when it
-leaves; with `prefers-reduced-motion` it does not autoplay.
+`public/assets/demo/cardea-run.mp4` is a [VHS](https://github.com/charmbracelet/vhs) recording of the Cardea CLI:
+`cardea run security-reviewer --env GIT_REF=feat/login`, then `cardea ls`. It shows commands and their output only,
+with no `#` comments. It is recorded against a local control plane with the fake runtime, so the agent's output is
+scripted; the caption under it on the page says so. Re-record it with the demo scripts: `record.sh REPO run` builds
+the stack, pushes the agent off screen and records `cardea-run.mp4` (`record.sh REPO full` records the longer
+version that also writes, validates and pushes the manifest). Then copy the MP4 here with
+`ffmpeg -i in.mp4 -c copy -movflags +faststart cardea-run.mp4` (moves the index to the front so playback starts
+before the download ends). The poster is the last frame: `ffmpeg -sseof -1 -i cardea-run.mp4 -frames:v 1 -q:v 4
+cardea-run-poster.jpg`. The video plays muted while it is on screen and pauses when it leaves; with
+`prefers-reduced-motion` it does not autoplay.
 
 ## Platform views
 

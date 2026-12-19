@@ -20,11 +20,11 @@
       name="description"
       content="Cardea runs AI agents in isolated microVMs with no file system access, no API keys and a single controlled route to the network. Open source, built in France and hosted in the EU."
     />
-    <meta name="theme-color" content="#6059f7" />
+    <meta name="theme-color" content="#4f47f5" />
     <link rel="icon" href="assets/cardea-icon.svg" type="image/svg+xml" />
     <link
       rel="preload"
-      href="assets/fonts/inter-latin-wght-normal.woff2"
+      href="assets/fonts/archivo-latin-wdth-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -36,15 +36,10 @@
   </head>
   <body>
     <!-- ───────────────────────── Coming soon ───────────────────────── -->
-    <div class="border-b border-keeper-700/50 bg-keeper-900/70">
-      <p
-        class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center text-xs text-ink-200 sm:px-6"
-      >
-        <span
-          class="badge border-keeper-400/40 bg-keeper-400/15 text-keeper-300"
-          >coming soon</span
-        >
-        <span
+    <div class="bg-signal text-white">
+      <p class="wrap flex flex-wrap items-center gap-x-4 gap-y-1 py-2 text-sm">
+        <span class="font-semibold">Coming soon</span>
+        <span class="text-white/85"
           >Cardea is in early access. Details may change before launch.</span
         >
       </p>
@@ -52,28 +47,27 @@
 
     <!-- ───────────────────────── Navigation ───────────────────────── -->
     <header
-      class="sticky top-0 z-40 border-b border-ink-800/80 bg-ink-950/85 backdrop-blur"
+      class="sticky top-0 z-40 border-b border-ink-700 bg-ink-950/90 backdrop-blur"
     >
       <nav
-        class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
+        class="wrap flex h-16 items-center justify-between gap-6"
         aria-label="Main"
       >
         <a href="#top" class="flex items-center">
-          <img src="assets/cardea-logo.svg" alt="Cardea" class="h-12 w-auto" />
+          <img src="assets/cardea-logo.svg" alt="Cardea" class="h-11 w-auto" />
         </a>
-        <div class="hidden items-center gap-7 text-sm text-ink-300 md:flex">
-          <a href="#demo" class="hover:text-ink-50">Demo</a>
-          <a href="#sandbox" class="hover:text-ink-50">Sandbox</a>
-          <a href="#policies" class="hover:text-ink-50">Policies</a>
-          <a href="#secrets" class="hover:text-ink-50">Secrets</a>
-          <a href="#observability" class="hover:text-ink-50">Observability</a>
-          <a href="#adoption" class="hover:text-ink-50">Adoption</a>
-          <a href="#sovereignty" class="hover:text-ink-50">Sovereignty</a>
+        <div class="hidden items-center gap-7 lg:flex">
+          <a href="#sandbox" class="nav-link">Sandbox</a>
+          <a href="#policies" class="nav-link">Policies</a>
+          <a href="#secrets" class="nav-link">Secrets</a>
+          <a href="#observability" class="nav-link">Observability</a>
+          <a href="#adoption" class="nav-link">Adoption</a>
+          <a href="#sovereignty" class="nav-link">Sovereignty</a>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-3">
           <a
-            href="https://github.com/cardeahq/cardea-gateway"
-            class="grid size-8 place-items-center rounded-full text-ink-400 transition-colors hover:text-ink-50"
+            href="https://github.com/cardeahq"
+            class="grid size-8 place-items-center text-ink-400 transition-colors hover:text-ink-50"
             aria-label="Cardea on GitHub"
             title="GitHub"
             ><svg
@@ -159,44 +153,43 @@
               </svg>
             </button>
           </div>
-          <a href="#pilot" class="btn-primary !py-2">Request a pilot</a>
+          <a href="#pilot" class="btn-primary hidden !py-2 !px-4 sm:inline-flex"
+            >Request a pilot</a
+          >
         </div>
       </nav>
     </header>
 
-    <main id="top">
+    <main id="top" class="pb-32">
       <!-- ───────────────────────── Hero ───────────────────────── -->
-      <section id="platform" class="relative overflow-hidden">
-        <div
-          class="grid-bg pointer-events-none absolute inset-0"
-          aria-hidden="true"
-        ></div>
-        <div class="relative mx-auto max-w-6xl px-4 pt-24 sm:px-6 lg:pt-32">
-          <div class="max-w-3xl">
-            <p
-              class="inline-flex items-center gap-2 rounded-full border border-ink-700 bg-ink-900 px-3 py-1 font-mono text-xs text-ink-300"
-            >
-              <span class="size-1.5 rounded-full bg-keeper-400"></span>
-              Open source · Hosted in the EU
-            </p>
-            <h1
-              class="mt-6 text-4xl font-semibold tracking-tight text-ink-50 text-balance sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-            >
-              Secure sandboxes for AI&nbsp;agents.
-            </h1>
-            <p class="mt-6 max-w-2xl text-lg/8 text-ink-300 text-pretty">
+      <section id="platform">
+        <div class="wrap pt-20 pb-8 lg:pt-32">
+          <h1
+            class="display text-[3.25rem]/[0.95] text-balance sm:text-7xl/[0.93] lg:text-[clamp(5rem,8.6vw,8.25rem)]/[0.9]"
+          >
+            Secure sandboxes for AI&nbsp;agents.
+          </h1>
+          <div
+            class="mt-16 grid grid-cols-1 gap-10 border-t-2 border-ink-50 pt-6 lg:mt-24 lg:grid-cols-12 lg:gap-x-8"
+          >
+            <p class="text-xl/8 text-ink-200 text-pretty lg:col-span-6">
               Cardea runs each agent session in its own microVM. The VM has no
-              access to your file system and holds no API keys. Its only
-              network route is cardea-proxy, which checks every request against
-              your rules, adds the credentials it needs, and records it.
+              access to your file system and holds no API keys. Its only network
+              route is cardea-proxy, which checks every request against your
+              rules, adds the credentials it needs, and records it.
             </p>
-            <div class="mt-9 flex flex-wrap gap-3">
-              <a href="#pilot" class="btn-primary"
-                >Request a pilot <span aria-hidden="true">→</span></a
-              >
-              <a
-                href="https://github.com/cardeahq/cardea-gateway"
-                class="btn-ghost"
+            <ul
+              class="space-y-1 font-medium text-ink-50 lg:col-span-2 lg:col-start-8"
+            >
+              <li>Open source</li>
+              <li>Built in France</li>
+              <li>Hosted in the EU</li>
+            </ul>
+            <div
+              class="flex flex-wrap items-start gap-3 lg:col-span-3 lg:col-start-10 lg:flex-col"
+            >
+              <a href="#pilot" class="btn-primary">Request a pilot</a>
+              <a href="https://github.com/cardeahq" class="btn-ghost"
                 ><svg
                   viewBox="0 0 16 16"
                   fill="currentColor"
@@ -212,268 +205,27 @@
             </div>
           </div>
         </div>
-
-        <div class="relative mx-auto max-w-6xl px-4 pt-16 pb-28 sm:px-6">
-          <div
-            class="panel overflow-hidden shadow-2xl shadow-black/30 ring-1 ring-ink-50/5"
-            id="hiw"
-          >
-            <div
-              class="flex flex-wrap items-center justify-between gap-3 border-b border-ink-700 bg-ink-850 px-5 py-3 font-mono text-[11px]"
-            >
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span class="flex items-center gap-1.5 text-ink-50"
-                  ><span class="size-1.5 rounded-full bg-allow"></span>session
-                  7f3a9c · claude-code</span
-                >
-                <span class="text-ink-400"
-                  >allowed
-                  <span class="text-allow" data-hiw-count="allow">0</span></span
-                >
-                <span class="text-ink-400"
-                  >blocked
-                  <span class="text-deny" data-hiw-count="deny">0</span></span
-                >
-              </div>
-              <span class="text-[10px] tracking-widest text-ink-500 uppercase"
-                >sample data</span
-              >
-            </div>
-
-            <div class="overflow-x-auto">
-              <svg
-                viewBox="0 0 1000 470"
-                class="block w-full min-w-[760px] font-mono"
-                role="img"
-                aria-labelledby="hiw-title hiw-desc"
-              >
-                <title id="hiw-title">An agent session in a Cardea sandbox</title>
-                <desc id="hiw-desc">
-                  A session started from the CLI, a gRPC client or Slack runs
-                  the agent inside a microVM. The VM has no host file system
-                  and no secrets, and attempts to read host files, read API
-                  keys or connect directly to the internet fail inside it. Its
-                  only route out is cardea-proxy, which applies the policy
-                  rules, adds API keys from the vault, records an audit event
-                  and forwards allowed requests to Anthropic, a GitHub MCP
-                  server or pypi.org.
-                </desc>
-
-                <!-- column labels -->
-                <g class="fill-ink-500 text-[10px] tracking-widest uppercase">
-                  <text x="20" y="28">Start</text>
-                  <text x="180" y="28">Sandbox · one per session</text>
-                  <text x="985" y="28" text-anchor="end">Destinations</text>
-                </g>
-
-                <!-- clients -->
-                <g class="fill-none stroke-ink-700" stroke-width="1.5">
-                  <path d="M140,140 C170,140 170,200 240,200" />
-                  <path d="M140,200 L240,200" />
-                  <path d="M140,260 C170,260 170,200 240,200" />
-                </g>
-                <g data-hiw-node="c0" class="hiw-node">
-                  <rect x="20" y="116" width="120" height="48" rx="8" />
-                  <text x="34" y="136" class="fill-ink-50 text-[12px]">CLI</text>
-                  <text x="34" y="153" class="fill-ink-500 text-[10px]">terminal</text>
-                </g>
-                <g data-hiw-node="c1" class="hiw-node">
-                  <rect x="20" y="176" width="120" height="48" rx="8" />
-                  <text x="34" y="196" class="fill-ink-50 text-[12px]">gRPC client</text>
-                  <text x="34" y="213" class="fill-ink-500 text-[10px]">your app</text>
-                </g>
-                <g data-hiw-node="c2" class="hiw-node">
-                  <rect x="20" y="236" width="120" height="48" rx="8" />
-                  <text x="34" y="256" class="fill-ink-50 text-[12px]">Slack</text>
-                  <text x="34" y="273" class="fill-ink-500 text-[10px]">or chat UI</text>
-                </g>
-
-                <!-- microVM -->
-                <g data-hiw-node="vm" class="hiw-node hiw-vm">
-                  <rect x="180" y="50" width="500" height="400" rx="14" />
-                </g>
-                <text
-                  x="204"
-                  y="80"
-                  class="fill-ink-50 font-sans text-[16px] font-semibold"
-                >
-                  microVM
-                </text>
-                <text x="204" y="100" class="fill-ink-500 text-[11px]">
-                  own guest kernel · ephemeral disk · destroyed at session end
-                </text>
-
-                <!-- wires inside the VM -->
-                <g class="fill-none stroke-ink-700" stroke-width="1.5">
-                  <path d="M460,200 L720,200" />
-                  <path
-                    data-hiw-wire="net"
-                    d="M460,186 C570,186 600,128 680,128"
-                    stroke-dasharray="3 4"
-                  />
-                  <path
-                    data-hiw-wire="fs"
-                    d="M320,230 L320,330"
-                    stroke-dasharray="3 4"
-                  />
-                  <path
-                    data-hiw-wire="env"
-                    d="M420,230 C420,290 575,280 575,330"
-                    stroke-dasharray="3 4"
-                  />
-                </g>
-                <text
-                  x="672"
-                  y="118"
-                  text-anchor="end"
-                  class="fill-ink-500 text-[10px]"
-                >
-                  direct egress: dropped
-                </text>
-                <rect
-                  x="674"
-                  y="190"
-                  width="12"
-                  height="20"
-                  rx="2"
-                  class="hiw-port"
-                />
-
-                <!-- agent -->
-                <g data-hiw-node="a0" class="hiw-node hiw-agent">
-                  <rect x="240" y="166" width="220" height="68" rx="9" />
-                  <text x="258" y="194" class="fill-ink-50 text-[14px]">
-                    claude-code
-                  </text>
-                  <text x="258" y="214" class="fill-ink-500 text-[11px]">
-                    harness + tools
-                  </text>
-                </g>
-
-                <!-- what the VM does not have -->
-                <g data-hiw-node="fs" class="hiw-node hiw-off">
-                  <rect x="230" y="330" width="190" height="50" rx="8" />
-                  <text x="246" y="352" class="fill-ink-400 text-[12px]">
-                    host file system
-                  </text>
-                  <text x="246" y="369" class="fill-ink-500 text-[11px]">
-                    not mounted
-                  </text>
-                </g>
-                <g data-hiw-node="env" class="hiw-node hiw-off">
-                  <rect x="480" y="330" width="180" height="50" rx="8" />
-                  <text x="496" y="352" class="fill-ink-400 text-[12px]">
-                    secrets, API keys
-                  </text>
-                  <text x="496" y="369" class="fill-ink-500 text-[11px]">
-                    none in the VM
-                  </text>
-                </g>
-                <text x="204" y="428" class="fill-ink-400 text-[10.5px]">
-                  no host files · no secrets · one route out
-                </text>
-
-                <!-- cardea-proxy: small, outside the VM -->
-                <g data-hiw-node="gw" class="hiw-node hiw-gw">
-                  <rect x="720" y="170" width="142" height="60" rx="8" />
-                  <text x="734" y="194" class="fill-ink-50 text-[12px]">
-                    cardea-proxy
-                  </text>
-                  <text x="734" y="212" class="fill-ink-500 text-[10px]">
-                    rules · keys · audit
-                  </text>
-                </g>
-                <g class="text-[10.5px]">
-                  <text x="720" y="258" data-hiw-verdict class="fill-ink-400">
-                    waiting for traffic…
-                  </text>
-                  <text x="720" y="274" data-hiw-rule class="fill-ink-500"></text>
-                </g>
-
-                <!-- vault and Cardea Cloud -->
-                <g class="fill-none stroke-ink-700" stroke-width="1.5" stroke-dasharray="3 4">
-                  <path data-hiw-wire="vault" d="M755,380 L755,230" />
-                  <path data-hiw-wire="cloud" d="M840,230 L840,404 L860,404" />
-                </g>
-                <g data-hiw-node="vault" class="hiw-node">
-                  <rect x="700" y="380" width="110" height="48" rx="8" />
-                  <text x="714" y="400" class="fill-ink-50 text-[12px]">Vault</text>
-                  <text x="714" y="417" class="fill-ink-500 text-[10px]">API keys</text>
-                </g>
-                <g data-hiw-node="cloud" class="hiw-node">
-                  <rect x="860" y="380" width="125" height="48" rx="8" />
-                  <text x="874" y="400" class="fill-ink-50 text-[12px]">Cardea Cloud</text>
-                  <text x="874" y="417" class="fill-ink-500 text-[10px]">
-                    <tspan data-hiw-traces>0</tspan> events
-                  </text>
-                </g>
-
-                <!-- destinations -->
-                <g class="fill-none stroke-ink-700" stroke-width="1.5">
-                  <path data-hiw-wire="p0" d="M862,200 C872,200 870,85 880,85" />
-                  <path data-hiw-wire="p1" d="M862,200 L880,200" />
-                  <path data-hiw-wire="p2" d="M862,200 C872,200 870,315 880,315" />
-                </g>
-                <g data-hiw-node="p0" class="hiw-node">
-                  <rect x="880" y="60" width="105" height="50" rx="8" />
-                  <text x="893" y="82" class="fill-ink-50 text-[12px]">Anthropic</text>
-                  <text x="893" y="99" class="fill-ink-500 text-[10px]">model</text>
-                </g>
-                <g data-hiw-node="p1" class="hiw-node">
-                  <rect x="880" y="175" width="105" height="50" rx="8" />
-                  <text x="893" y="197" class="fill-ink-50 text-[12px]">GitHub</text>
-                  <text x="893" y="214" class="fill-ink-500 text-[10px]">MCP server</text>
-                </g>
-                <g data-hiw-node="p2" class="hiw-node">
-                  <rect x="880" y="290" width="105" height="50" rx="8" />
-                  <text x="893" y="312" class="fill-ink-50 text-[12px]">pypi.org</text>
-                  <text x="893" y="329" class="fill-ink-500 text-[10px]">packages</text>
-                </g>
-
-                <!-- packets are added here by site.js -->
-                <g data-hiw-packets></g>
-              </svg>
-            </div>
-
-            <!-- decision log -->
-            <div class="border-t border-ink-700 bg-ink-950">
-              <div class="overflow-x-auto">
-                <ol
-                  data-hiw-log
-                  class="min-w-[760px] divide-y divide-ink-850 font-mono text-[11.5px]"
-                  aria-live="off"
-                ></ol>
-              </div>
-            </div>
-          </div>
-          <p class="mt-4 text-center font-mono text-[11px] text-ink-500">
-            One agent session in a Cardea sandbox, shown with sample data.
-          </p>
-        </div>
       </section>
 
-      <!-- ───────────────────────── Demo ───────────────────────── -->
-      <section id="demo" class="border-t border-ink-800 bg-ink-900/40">
-        <div class="mx-auto max-w-6xl px-4 py-28 sm:px-6">
-          <p class="eyebrow">Demo</p>
-          <h2 class="section-title max-w-2xl">
-            Define an agent, push it, run it in a sandbox.
-          </h2>
-          <p class="section-lead">
-            A security reviewer built on Claude Code, from the Cardea CLI. The
-            manifest names the image, the harness, the tools and the policy.
-            The control plane keeps each pushed version, and every run gets a
-            new microVM.
-          </p>
-
+      <!-- ───────────────────────── Sandbox ───────────────────────── -->
+      <section id="sandbox" class="pt-24 lg:pt-32">
+        <div class="wrap">
+          <div class="sec">
+            <p class="eyebrow">Sandbox</p>
+            <h2 class="section-title">One microVM per agent.</h2>
+            <p class="section-lead">
+              A session starts from the Cardea CLI, any gRPC client, Slack or a
+              chat interface. Cardea creates a microVM for it, runs your agent
+              harness and its tools inside, and destroys the VM when the session
+              ends.
+            </p>
+          </div>
           <figure class="mt-14">
-            <div
-              class="overflow-hidden rounded-xl border border-ink-700 bg-[#1e1e2e] shadow-2xl shadow-black/30"
-            >
+            <div class="overflow-hidden border border-ink-700 bg-[#1e1e2e]">
               <video
                 data-demo-video
-                src="assets/demo/cardea-security-reviewer.mp4"
-                poster="assets/demo/cardea-security-reviewer-poster.jpg"
+                src="assets/demo/cardea-run.mp4"
+                poster="assets/demo/cardea-run-poster.jpg"
                 width="1440"
                 height="900"
                 muted
@@ -482,110 +234,547 @@
                 controls
                 preload="metadata"
                 class="block h-auto w-full"
-                aria-label="Terminal recording. The user writes security-reviewer.yaml, an agent whose harness is Claude Code with read-only tools and the code-review-readonly policy. They validate it and push it with cardea agent validate and cardea agent push, list agents and versions, then run cardea run security-reviewer --env GIT_REF=feat/login. A sandbox is created and the agent reports four findings: two high (SQL injection in api/users.go, JWT accepted with alg=none), one medium (golang.org/x/net affected by CVE-2023-44487) and one low (missing Content-Security-Policy header). cardea ls lists the sandbox with exit code 0."
+                aria-label="Terminal recording. The user runs cardea run security-reviewer --env GIT_REF=feat/login. A sandbox, a Kata microVM, is created from security-reviewer@v1 and the agent reviews the feat/login branch. It reports four findings: two high (SQL injection in api/users.go, JWT accepted with alg=none), one medium (golang.org/x/net affected by CVE-2023-44487) and one low (missing Content-Security-Policy header). cardea ls then lists the sandbox."
               >
-                <a href="assets/demo/cardea-security-reviewer.mp4">Download the recording (MP4)</a>
+                <a href="assets/demo/cardea-run.mp4"
+                  >Download the recording (MP4)</a
+                >
               </video>
             </div>
-            <figcaption class="mt-4 text-center font-mono text-[11px] text-ink-500">
-              Recorded against a local control plane with the development
-              runtime. The agent's output is simulated.
+            <figcaption class="caption lg:ml-[25%]">
+              Starting an agent session from the Cardea CLI. Recorded against a
+              local control plane with the development runtime.
             </figcaption>
           </figure>
+          <div class="lg:grid lg:grid-cols-12 lg:gap-x-8">
+            <div class="lg:col-span-9 lg:col-start-4">
+              <div class="mt-16">
+                <dl class="facts">
+                  <div>
+                    <dt>Hardware isolation</dt>
+                    <dd>
+                      Each session runs in a virtual machine with its own guest
+                      kernel, on Kata Containers. A compromised agent cannot
+                      reach the host or other sessions.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>No file system access</dt>
+                    <dd>
+                      No host directory is mounted. The agent sees only the VM's
+                      own disk, built from your image and deleted at the end of
+                      the session.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Controlled network</dt>
+                    <dd>
+                      The network is locked before the VM starts: cardea-proxy
+                      is the only address it can reach, DNS included. The lock
+                      is enforced on the host, outside the VM.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>No secrets</dt>
+                    <dd>
+                      The VM starts with a session token and nothing else. API
+                      keys are added by the proxy after a request has left the
+                      VM.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <h3
+                class="mt-20 text-2xl font-semibold tracking-tight text-ink-50"
+              >
+                The life of a session
+              </h3>
+              <ol
+                class="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4"
+              >
+                <li class="border-t border-ink-600 pt-5">
+                  <span class="step-n">1</span>
+                  <h3 class="mt-6 font-semibold text-ink-50">Request</h3>
+                  <p class="mt-2 text-[0.9375rem]/6 text-ink-400">
+                    The CLI, a gRPC client, Slack or a chat interface asks the
+                    Cardea control plane for a session.
+                  </p>
+                </li>
+                <li class="border-t border-ink-600 pt-5">
+                  <span class="step-n">2</span>
+                  <h3 class="mt-6 font-semibold text-ink-50">Create</h3>
+                  <p class="mt-2 text-[0.9375rem]/6 text-ink-400">
+                    The control plane starts a microVM, locks its network to the
+                    proxy and issues a session token.
+                  </p>
+                </li>
+                <li class="border-t border-ink-600 pt-5">
+                  <span class="step-n">3</span>
+                  <h3 class="mt-6 font-semibold text-ink-50">Run</h3>
+                  <p class="mt-2 text-[0.9375rem]/6 text-ink-400">
+                    The agent works. Each model call, tool call and HTTP request
+                    goes through cardea-proxy with the session token.
+                  </p>
+                </li>
+                <li class="border-t border-ink-600 pt-5">
+                  <span class="step-n">4</span>
+                  <h3 class="mt-6 font-semibold text-ink-50">Destroy</h3>
+                  <p class="mt-2 text-[0.9375rem]/6 text-ink-400">
+                    When the session ends, the VM and its disk are destroyed and
+                    the token is revoked.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- ───────────────────────── Sandbox ───────────────────────── -->
-      <section id="sandbox" class="border-t border-ink-800">
-        <div class="mx-auto max-w-6xl px-4 py-28 sm:px-6">
-          <p class="eyebrow">Sandbox</p>
-          <h2 class="section-title max-w-2xl">
-            One microVM per agent session.
-          </h2>
-          <p class="section-lead">
-            A session starts from the Cardea CLI, any gRPC client, Slack or a
-            chat interface. Cardea creates a microVM for it, runs your agent
-            harness and its tools inside, and destroys the VM when the session
-            ends.
-          </p>
+      <!-- ───────────────────────── How it works ───────────────────────── -->
+      <section id="how-it-works" class="pt-24 lg:pt-32">
+        <div class="wrap">
+          <div class="sec">
+            <p class="eyebrow">How it works</p>
+            <h2 class="section-title">Each agent runs in a secured sandbox.</h2>
+            <p class="section-lead">
+              Its proxy checks every call against your policies: allowed calls
+              get their key, the rest are blocked.
+            </p>
+          </div>
+          <div class="panel mt-14" id="hiw">
+            <div class="overflow-x-auto p-4 sm:p-8">
+              <svg
+                viewBox="0 0 1000 340"
+                class="block w-full min-w-[640px] font-mono"
+                role="img"
+                aria-labelledby="hiw-title hiw-desc"
+              >
+                <title id="hiw-title">How Cardea runs an agent</title>
+                <desc id="hiw-desc">
+                  Requests come on demand from the CLI or your own app, or from
+                  events such as Slack and GitHub webhooks. They reach the
+                  Cardea Control Plane, which starts each agent in its own
+                  sandbox: a Kata microVM with no host files and no API keys. A
+                  sandbox's only exit is its own Cardea Proxy. The proxy adds
+                  the API key to allowed requests and forwards them: model calls
+                  to an LLM API, and tool calls such as get_issue to an MCP
+                  server. A request to pastebin.com, which is not in the
+                  allowlist, is blocked at the proxy.
+                </desc>
 
-          <dl
-            class="mt-16 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            <div class="border-t border-ink-700 pt-5">
-              <dt class="font-medium text-ink-50">Hardware isolation</dt>
-              <dd class="mt-2 text-sm/6 text-ink-400">
-                Each session runs in a virtual machine with its own guest
-                kernel, on Kata Containers. A compromised agent cannot reach
-                the host or other sessions.
-              </dd>
-            </div>
-            <div class="border-t border-ink-700 pt-5">
-              <dt class="font-medium text-ink-50">No file system access</dt>
-              <dd class="mt-2 text-sm/6 text-ink-400">
-                No host directory is mounted. The agent sees only the VM's own
-                disk, built from your image and deleted at the end of the
-                session.
-              </dd>
-            </div>
-            <div class="border-t border-ink-700 pt-5">
-              <dt class="font-medium text-ink-50">Controlled network</dt>
-              <dd class="mt-2 text-sm/6 text-ink-400">
-                The network is locked before the VM starts: cardea-proxy is the
-                only address it can reach, DNS included. The lock is enforced
-                on the host, outside the VM.
-              </dd>
-            </div>
-            <div class="border-t border-ink-700 pt-5">
-              <dt class="font-medium text-ink-50">No secrets</dt>
-              <dd class="mt-2 text-sm/6 text-ink-400">
-                The VM starts with a session token and nothing else. API keys
-                are added by the proxy after a request has left the VM.
-              </dd>
-            </div>
-          </dl>
+                <defs>
+                  <marker
+                    id="hiw-arrow"
+                    viewBox="0 0 8 8"
+                    refX="7"
+                    refY="4"
+                    markerWidth="7"
+                    markerHeight="7"
+                    orient="auto-start-reverse"
+                  >
+                    <path d="M0,0 L8,4 L0,8 z" />
+                  </marker>
+                  <pattern
+                    id="hiw-hatch"
+                    width="7"
+                    height="7"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(45)"
+                  >
+                    <path d="M0,0 V7" />
+                  </pattern>
+                </defs>
 
-          <ol
-            class="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-ink-700 bg-ink-700 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            <li class="bg-ink-900 p-6">
-              <p class="font-mono text-xs text-keeper-400">01 · Request</p>
-              <p class="mt-2 text-sm/6 text-ink-300">
-                The CLI, a gRPC client, Slack or a chat interface asks the
-                Cardea control plane for a session.
-              </p>
-            </li>
-            <li class="bg-ink-900 p-6">
-              <p class="font-mono text-xs text-keeper-400">02 · Create</p>
-              <p class="mt-2 text-sm/6 text-ink-300">
-                The control plane starts a microVM, locks its network to the
-                proxy and issues a session token.
-              </p>
-            </li>
-            <li class="bg-ink-900 p-6">
-              <p class="font-mono text-xs text-keeper-400">03 · Run</p>
-              <p class="mt-2 text-sm/6 text-ink-300">
-                The agent works. Each model call, tool call and HTTP request
-                goes through cardea-proxy with the session token.
-              </p>
-            </li>
-            <li class="bg-ink-900 p-6">
-              <p class="font-mono text-xs text-keeper-400">04 · Destroy</p>
-              <p class="mt-2 text-sm/6 text-ink-300">
-                When the session ends, the VM and its disk are destroyed and
-                the token is revoked.
-              </p>
-            </li>
-          </ol>
+                <!-- zone backgrounds, then wires, then nodes -->
+                <g class="z-client">
+                  <rect
+                    class="hiw-zone"
+                    x="10"
+                    y="40"
+                    width="170"
+                    height="166"
+                    rx="14"
+                  />
+                  <rect
+                    class="hiw-zone"
+                    x="10"
+                    y="220"
+                    width="170"
+                    height="110"
+                    rx="14"
+                  />
+                </g>
+                <g class="z-plat">
+                  <rect
+                    class="hiw-zone"
+                    x="216"
+                    y="40"
+                    width="520"
+                    height="290"
+                    rx="14"
+                  />
+                </g>
+                <g class="z-llm">
+                  <rect
+                    class="hiw-zone"
+                    x="772"
+                    y="40"
+                    width="218"
+                    height="290"
+                    rx="14"
+                  />
+                </g>
+
+                <g class="hiw-wire">
+                  <path d="M168,98 C200,98 200,170 236,170" />
+                  <path d="M168,170 C200,170 200,170 236,170" />
+                  <path d="M168,272 C200,272 200,170 236,170" />
+                  <path d="M346,170 C372,170 372,98 412,98" />
+                  <path d="M346,170 C372,170 372,170 412,170" />
+                  <path d="M346,170 C372,170 372,242 412,242" />
+                </g>
+                <g class="hiw-wire is-out">
+                  <path d="M709,98 C757,98 757,110 806,110" />
+                  <path d="M709,170 C757,170 757,110 806,110" />
+                  <path d="M709,242 C757,242 757,196 806,196" />
+                </g>
+                <!-- a request outside the allowlist is stopped at the proxy -->
+                <g class="hiw-deny">
+                  <path d="M709,252 C727,252 731,266 739,272" />
+                  <path class="hiw-x" d="M737,268 l8,8 M745,268 l-8,8" />
+                  <path
+                    class="hiw-ghost"
+                    d="M751,276 C766,283 776,283 806,283"
+                  />
+                </g>
+                <g class="hiw-key">
+                  <rect x="737" y="95.0" width="40" height="18" rx="9" />
+                  <text x="757" y="107.5" text-anchor="middle">+ key</text>
+                </g>
+                <g class="hiw-key">
+                  <rect x="737" y="131.0" width="40" height="18" rx="9" />
+                  <text x="757" y="143.5" text-anchor="middle">+ key</text>
+                </g>
+                <g class="hiw-key">
+                  <rect x="737" y="210.0" width="40" height="18" rx="9" />
+                  <text x="757" y="222.5" text-anchor="middle">+ key</text>
+                </g>
+
+                <!-- 1 · clients: on demand, and on events -->
+                <g class="z-client">
+                  <text x="20" y="26" class="hiw-label">1 · Start from</text>
+                  <text x="22" y="61" class="fill-ink-500 text-[10px]">
+                    on demand
+                  </text>
+                  <g class="hiw-node">
+                    <rect x="22" y="76" width="146" height="44" rx="8" />
+                    <text x="36" y="96" class="fill-ink-50 text-[13px]">
+                      CLI
+                    </text>
+                    <text x="36" y="112" class="fill-ink-500 text-[10.5px]">
+                      your terminal
+                    </text>
+                  </g>
+                  <g class="hiw-node">
+                    <rect x="22" y="148" width="146" height="44" rx="8" />
+                    <text x="36" y="168" class="fill-ink-50 text-[13px]">
+                      Your app
+                    </text>
+                    <text x="36" y="184" class="fill-ink-500 text-[10.5px]">
+                      API &amp; SDKs
+                    </text>
+                  </g>
+                  <text x="22" y="241" class="fill-ink-500 text-[10px]">
+                    on events
+                  </text>
+                  <g class="hiw-node">
+                    <rect x="22" y="250" width="146" height="44" rx="8" />
+                    <text x="36" y="270" class="fill-ink-50 text-[13px]">
+                      Slack, GitHub…
+                    </text>
+                    <text x="36" y="286" class="fill-ink-500 text-[10.5px]">
+                      webhooks
+                    </text>
+                  </g>
+                </g>
+
+                <!-- 2 · Cardea platform: the control plane starts each agent in a sandbox whose only exit is its proxy -->
+                <g class="z-plat">
+                  <text x="226" y="26" class="hiw-label">
+                    2 · Cardea platform · hosted in the EU
+                  </text>
+                  <g class="hiw-node hiw-gate">
+                    <rect x="236" y="130" width="110" height="80" rx="10" />
+                    <text
+                      x="291"
+                      y="159"
+                      text-anchor="middle"
+                      class="fill-ink-50 text-[12px]"
+                    >
+                      Cardea
+                    </text>
+                    <text
+                      x="291"
+                      y="174"
+                      text-anchor="middle"
+                      class="fill-ink-50 text-[12px]"
+                    >
+                      Control Plane
+                    </text>
+                    <text
+                      x="291"
+                      y="192"
+                      text-anchor="middle"
+                      class="fill-ink-500 text-[9.5px]"
+                    >
+                      starts sandboxes
+                    </text>
+                  </g>
+                  <g class="hiw-sbx">
+                    <rect x="398" y="70" width="262" height="56" rx="12" />
+                    <rect
+                      x="398"
+                      y="70"
+                      width="262"
+                      height="56"
+                      rx="12"
+                      fill="url(#hiw-hatch)"
+                      class="hiw-hatch"
+                    />
+                    <rect
+                      x="401"
+                      y="73"
+                      width="256"
+                      height="50"
+                      rx="9"
+                      class="hiw-wall"
+                    />
+                    <path
+                      class="hiw-wire-in"
+                      marker-end="url(#hiw-arrow)"
+                      d="M600,98 L612,98"
+                    />
+                    <g class="hiw-chip">
+                      <rect x="412" y="61" width="74" height="18" rx="9" />
+                      <path
+                        d="M421,69 h8 v6 h-8 z M423,69 v-2 a2,2 0 0 1 4,0 v2"
+                      />
+                      <text x="434" y="73.5">sandbox</text>
+                    </g>
+                  </g>
+                  <g class="hiw-node">
+                    <rect x="412" y="83" width="188" height="30" rx="8" />
+                    <path
+                      class="hiw-spark"
+                      d="M427,92 Q427,98 433,98 Q427,98 427,104 Q427,98 421,98 Q427,98 427,92 Z"
+                    />
+                    <text x="440" y="102" class="fill-ink-50 text-[12.5px]">
+                      Security patcher
+                    </text>
+                  </g>
+                  <g class="hiw-node hiw-gate">
+                    <rect x="612" y="86" width="97" height="24" rx="6" />
+                    <path
+                      class="hiw-shield"
+                      d="M624,93 l4,1.6 v3 c0,2.5 -1.8,3.8 -4,4.6 c-2.2,-0.8 -4,-2.1 -4,-4.6 v-3 z"
+                    />
+                    <text x="633" y="101.5" class="fill-ink-50 text-[10px]">
+                      Cardea Proxy
+                    </text>
+                  </g>
+                  <g class="hiw-sbx">
+                    <rect x="398" y="142" width="262" height="56" rx="12" />
+                    <rect
+                      x="398"
+                      y="142"
+                      width="262"
+                      height="56"
+                      rx="12"
+                      fill="url(#hiw-hatch)"
+                      class="hiw-hatch"
+                    />
+                    <rect
+                      x="401"
+                      y="145"
+                      width="256"
+                      height="50"
+                      rx="9"
+                      class="hiw-wall"
+                    />
+                    <path
+                      class="hiw-wire-in"
+                      marker-end="url(#hiw-arrow)"
+                      d="M600,170 L612,170"
+                    />
+                    <g class="hiw-chip">
+                      <rect x="412" y="133" width="74" height="18" rx="9" />
+                      <path
+                        d="M421,141 h8 v6 h-8 z M423,141 v-2 a2,2 0 0 1 4,0 v2"
+                      />
+                      <text x="434" y="145.5">sandbox</text>
+                    </g>
+                  </g>
+                  <g class="hiw-node">
+                    <rect x="412" y="155" width="188" height="30" rx="8" />
+                    <path
+                      class="hiw-spark"
+                      d="M427,164 Q427,170 433,170 Q427,170 427,176 Q427,170 421,170 Q427,170 427,164 Z"
+                    />
+                    <text x="440" y="174" class="fill-ink-50 text-[12.5px]">
+                      Internal chatbot
+                    </text>
+                  </g>
+                  <g class="hiw-node hiw-gate">
+                    <rect x="612" y="158" width="97" height="24" rx="6" />
+                    <path
+                      class="hiw-shield"
+                      d="M624,165 l4,1.6 v3 c0,2.5 -1.8,3.8 -4,4.6 c-2.2,-0.8 -4,-2.1 -4,-4.6 v-3 z"
+                    />
+                    <text x="633" y="173.5" class="fill-ink-50 text-[10px]">
+                      Cardea Proxy
+                    </text>
+                  </g>
+                  <g class="hiw-sbx">
+                    <rect x="398" y="214" width="262" height="56" rx="12" />
+                    <rect
+                      x="398"
+                      y="214"
+                      width="262"
+                      height="56"
+                      rx="12"
+                      fill="url(#hiw-hatch)"
+                      class="hiw-hatch"
+                    />
+                    <rect
+                      x="401"
+                      y="217"
+                      width="256"
+                      height="50"
+                      rx="9"
+                      class="hiw-wall"
+                    />
+                    <path
+                      class="hiw-wire-in"
+                      marker-end="url(#hiw-arrow)"
+                      d="M600,242 L612,242"
+                    />
+                    <g class="hiw-chip">
+                      <rect x="412" y="205" width="74" height="18" rx="9" />
+                      <path
+                        d="M421,213 h8 v6 h-8 z M423,213 v-2 a2,2 0 0 1 4,0 v2"
+                      />
+                      <text x="434" y="217.5">sandbox</text>
+                    </g>
+                  </g>
+                  <g class="hiw-node">
+                    <rect x="412" y="227" width="188" height="30" rx="8" />
+                    <path
+                      class="hiw-spark"
+                      d="M427,236 Q427,242 433,242 Q427,242 427,248 Q427,242 421,242 Q427,242 427,236 Z"
+                    />
+                    <text x="440" y="246" class="fill-ink-50 text-[12.5px]">
+                      Claude Code
+                    </text>
+                  </g>
+                  <g class="hiw-node hiw-gate">
+                    <rect x="612" y="230" width="97" height="24" rx="6" />
+                    <path
+                      class="hiw-shield"
+                      d="M624,237 l4,1.6 v3 c0,2.5 -1.8,3.8 -4,4.6 c-2.2,-0.8 -4,-2.1 -4,-4.6 v-3 z"
+                    />
+                    <text x="633" y="245.5" class="fill-ink-50 text-[10px]">
+                      Cardea Proxy
+                    </text>
+                  </g>
+                  <text
+                    x="553"
+                    y="298"
+                    text-anchor="middle"
+                    class="fill-ink-100 font-sans text-[12.5px] font-medium"
+                  >
+                    Each sandbox is a Kata microVM
+                  </text>
+                  <text
+                    x="553"
+                    y="315"
+                    text-anchor="middle"
+                    class="fill-ink-500 text-[10.5px]"
+                  >
+                    no host files · no API keys · one exit, its proxy
+                  </text>
+                </g>
+
+                <!-- 3 · LLM provider -->
+                <g class="z-llm">
+                  <text x="782" y="26" class="hiw-label">3 · Outside</text>
+                  <g class="hiw-node">
+                    <rect x="806" y="87" width="150" height="46" rx="8" />
+                    <text
+                      x="881"
+                      y="107"
+                      text-anchor="middle"
+                      class="fill-ink-50 text-[13px]"
+                    >
+                      LLM API
+                    </text>
+                    <text
+                      x="881"
+                      y="123"
+                      text-anchor="middle"
+                      class="fill-ink-500 text-[10px]"
+                    >
+                      model call · allowed
+                    </text>
+                  </g>
+                  <g class="hiw-node">
+                    <rect x="806" y="173" width="150" height="46" rx="8" />
+                    <text
+                      x="881"
+                      y="193"
+                      text-anchor="middle"
+                      class="fill-ink-50 text-[13px]"
+                    >
+                      MCP server
+                    </text>
+                    <text
+                      x="881"
+                      y="209"
+                      text-anchor="middle"
+                      class="fill-ink-500 text-[10px]"
+                    >
+                      get_issue · allowed
+                    </text>
+                  </g>
+                  <g class="hiw-blocked">
+                    <rect x="806" y="266" width="150" height="34" rx="8" />
+                    <text
+                      x="881"
+                      y="280"
+                      text-anchor="middle"
+                      class="text-[11.5px]"
+                    >
+                      pastebin.com
+                    </text>
+                    <text
+                      x="881"
+                      y="293"
+                      text-anchor="middle"
+                      class="text-[9.5px]"
+                    >
+                      blocked at the proxy
+                    </text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- ───────────────────────── Policy rules ───────────────────────── -->
-      <section id="policies" class="border-t border-ink-800 bg-ink-900/40">
-        <div
-          class="mx-auto grid max-w-6xl grid-cols-1 gap-14 px-4 py-28 sm:px-6 lg:grid-cols-[1fr_1.1fr]"
-        >
-          <div>
+      <section id="policies" class="pt-24 lg:pt-32">
+        <div class="wrap">
+          <div class="sec">
             <p class="eyebrow">Policy rules</p>
             <h2 class="section-title">
               Decide which tools each agent may call.
@@ -596,47 +785,44 @@
               the agent, the session, the destination, the model, and the tool
               name and arguments.
             </p>
-            <dl class="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
-              <div class="border-t border-ink-700 pt-5">
-                <dt class="font-medium text-ink-50">MCP and tool calls</dt>
-                <dd class="mt-2 text-sm/6 text-ink-400">
-                  Allow a tool for one agent, refuse it for another, or allow
-                  it only with certain arguments.
-                </dd>
-              </div>
-              <div class="border-t border-ink-700 pt-5">
-                <dt class="font-medium text-ink-50">Domains</dt>
-                <dd class="mt-2 text-sm/6 text-ink-400">
-                  List the hosts an agent may reach. Everything else is
-                  refused.
-                </dd>
-              </div>
-              <div class="border-t border-ink-700 pt-5">
-                <dt class="font-medium text-ink-50">Models</dt>
-                <dd class="mt-2 text-sm/6 text-ink-400">
-                  Choose which providers and models each agent may call.
-                </dd>
-              </div>
-              <div class="border-t border-ink-700 pt-5">
-                <dt class="font-medium text-ink-50">Denied requests</dt>
-                <dd class="mt-2 text-sm/6 text-ink-400">
-                  A denied request never leaves the proxy. The agent gets a
-                  403, and the audit record names the rule that matched.
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="panel self-start overflow-hidden">
-            <div
-              class="flex items-center justify-between border-b border-ink-700 bg-ink-850 px-5 py-3 font-mono text-[11px]"
-            >
-              <span class="text-ink-200">policies/tools.rego</span>
-              <span class="text-[10px] tracking-widest text-ink-500 uppercase"
-                >example</span
-              >
-            </div>
-            <pre class="code p-5"><code><span class="tk-k">package</span> cardea.tools
+            <div class="mt-14 grid grid-cols-1 gap-12 xl:grid-cols-[1fr_1.3fr]">
+              <dl class="facts self-start xl:!grid-cols-1">
+                <div>
+                  <dt>MCP and tool calls</dt>
+                  <dd>
+                    Allow a tool for one agent, refuse it for another, or allow
+                    it only with certain arguments.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Domains</dt>
+                  <dd>
+                    List the hosts an agent may reach. Everything else is
+                    refused.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Models</dt>
+                  <dd>
+                    Choose which providers and models each agent may call.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Denied requests</dt>
+                  <dd>
+                    A denied request never leaves the proxy. The agent gets a
+                    403, and the audit record names the rule that matched.
+                  </dd>
+                </div>
+              </dl>
+              <div class="panel self-start overflow-hidden">
+                <div class="panel-head">
+                  <span>policies/tools.rego</span
+                  ><span class="text-ink-500">example</span>
+                </div>
+                <pre
+                  class="code p-5"
+                ><code><span class="tk-k">package</span> cardea.tools
 
 <span class="tk-k">default</span> allow := <span class="tk-n">false</span>
 
@@ -656,111 +842,105 @@ allow <span class="tk-k">if</span> {
     input.destination == <span class="tk-s">"github-mcp"</span>
     input.tool.name != <span class="tk-s">"delete_repository"</span>
 }</code></pre>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ───────────────────────── Secrets ───────────────────────── -->
-      <section id="secrets" class="border-t border-ink-800">
-        <div
-          class="mx-auto grid max-w-6xl grid-cols-1 gap-14 px-4 py-28 sm:px-6 lg:grid-cols-[1fr_1.1fr]"
-        >
-          <div>
+      <section id="secrets" class="pt-24 lg:pt-32">
+        <div class="wrap">
+          <div class="sec">
             <p class="eyebrow">Secret management</p>
             <h2 class="section-title">Keep API keys out of the agent.</h2>
             <p class="section-lead">
-              Keys for model providers, MCP servers and internal APIs are
-              stored in a vault (OpenBao) that only cardea-proxy can read. The
-              agent never receives them, so a prompt injection or a compromised
-              tool has no key to send anywhere.
+              Keys for model providers, MCP servers and internal APIs are stored
+              in a vault (OpenBao) that only cardea-proxy can read. The agent
+              never receives them, so a prompt injection or a compromised tool
+              has no key to send anywhere.
             </p>
-            <dl class="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
-              <div class="border-t border-ink-700 pt-5">
-                <dt class="font-medium text-ink-50">One place for keys</dt>
-                <dd class="mt-2 text-sm/6 text-ink-400">
-                  Keys are no longer copied into agent images, environment
-                  variables or CI settings.
-                </dd>
-              </div>
-              <div class="border-t border-ink-700 pt-5">
-                <dt class="font-medium text-ink-50">Scoped per agent</dt>
-                <dd class="mt-2 text-sm/6 text-ink-400">
-                  Each agent gets the credentials for the destinations its
-                  rules allow, and no others.
-                </dd>
-              </div>
-              <div class="border-t border-ink-700 pt-5">
-                <dt class="font-medium text-ink-50">Rotation</dt>
-                <dd class="mt-2 text-sm/6 text-ink-400">
-                  Rotate a key in the vault. The next request uses it, with no
-                  image to rebuild.
-                </dd>
-              </div>
-              <div class="border-t border-ink-700 pt-5">
-                <dt class="font-medium text-ink-50">Short-lived tokens</dt>
-                <dd class="mt-2 text-sm/6 text-ink-400">
-                  The session token only works through the proxy, and is
-                  revoked when the session ends.
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="self-start space-y-4">
-            <div class="panel overflow-hidden">
-              <div
-                class="flex items-center justify-between border-b border-ink-700 bg-ink-850 px-5 py-3 font-mono text-[11px]"
-              >
-                <span class="text-ink-200">sent by the agent, in the VM</span>
-                <span class="text-[10px] tracking-widest text-ink-500 uppercase"
-                  >example</span
-                >
-              </div>
-              <pre class="code p-5"><code><span class="tk-k">POST</span> https://api.anthropic.com/v1/messages
+            <div class="mt-14 grid grid-cols-1 gap-12 xl:grid-cols-[1fr_1.3fr]">
+              <dl class="facts self-start xl:!grid-cols-1">
+                <div>
+                  <dt>One place for keys</dt>
+                  <dd>
+                    Keys are no longer copied into agent images, environment
+                    variables or CI settings.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Scoped per agent</dt>
+                  <dd>
+                    Each agent gets the credentials for the destinations its
+                    rules allow, and no others.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Rotation</dt>
+                  <dd>
+                    Rotate a key in the vault. The next request uses it, with no
+                    image to rebuild.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Short-lived tokens</dt>
+                  <dd>
+                    The session token only works through the proxy, and is
+                    revoked when the session ends.
+                  </dd>
+                </div>
+              </dl>
+              <div class="self-start">
+                <div class="panel overflow-hidden">
+                  <div class="panel-head">
+                    <span>sent by the agent, in the VM</span
+                    ><span class="text-ink-500">example</span>
+                  </div>
+                  <pre
+                    class="code p-5"
+                  ><code><span class="tk-k">POST</span> https://api.anthropic.com/v1/messages
 <span class="tk-k">x-cardea-session:</span> <span class="tk-s">cst_7f3a9c…</span>
 <span class="tk-c"># no API key</span></code></pre>
-            </div>
-            <p
-              class="flex items-center gap-2 px-1 font-mono text-[11px] text-ink-500"
-            >
-              <span aria-hidden="true">↓</span> cardea-proxy: token checked,
-              rules passed, key read from the vault
-            </p>
-            <div class="panel overflow-hidden">
-              <div
-                class="flex items-center justify-between border-b border-ink-700 bg-ink-850 px-5 py-3 font-mono text-[11px]"
-              >
-                <span class="text-ink-200">forwarded by cardea-proxy</span>
-                <span class="text-[10px] tracking-widest text-ink-500 uppercase"
-                  >example</span
+                </div>
+                <p
+                  class="border-x border-ink-700 px-5 py-4 font-mono text-[11px] text-ink-400"
                 >
-              </div>
-              <pre class="code p-5"><code><span class="tk-k">POST</span> https://api.anthropic.com/v1/messages
+                  <span aria-hidden="true" class="text-signal">↓</span>
+                  cardea-proxy: token checked, rules passed, key read from the
+                  vault
+                </p>
+                <div class="panel overflow-hidden">
+                  <div class="panel-head">
+                    <span>forwarded by cardea-proxy</span
+                    ><span class="text-ink-500">example</span>
+                  </div>
+                  <pre
+                    class="code p-5"
+                  ><code><span class="tk-k">POST</span> https://api.anthropic.com/v1/messages
 <span class="tk-k">x-api-key:</span> <span class="tk-n">sk-ant-••••••••</span>  <span class="tk-c"># vault: anthropic/prod</span></code></pre>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ───────────────────────── Observability ───────────────────────── -->
-      <section id="observability" class="border-t border-ink-800 bg-ink-900/40">
-        <div class="mx-auto max-w-6xl px-4 pt-28 sm:px-6">
-          <p class="eyebrow">Observability</p>
-          <h2 class="section-title max-w-2xl">
-            See every request your agents make.
-          </h2>
-          <p class="section-lead">
-            Every request through cardea-proxy produces an audit record tied to
-            its session: model calls, MCP tool calls and HTTP requests, with the
-            decision and the rule that applied. Prompt and result content is
-            not stored.
-          </p>
-        </div>
-        <div class="mx-auto max-w-[1320px] px-4 pt-16 sm:px-6">
-          <div>
-            <div
-              class="panel overflow-hidden shadow-2xl shadow-black/30 ring-1 ring-ink-50/5"
-            >
+      <section id="observability" class="pt-24 lg:pt-32">
+        <div class="wrap">
+          <div class="sec">
+            <p class="eyebrow">Observability</p>
+            <h2 class="section-title">See every request your agents make.</h2>
+            <p class="section-lead">
+              Every request through cardea-proxy produces an audit record tied
+              to its session: model calls, MCP tool calls and HTTP requests,
+              with the decision and the rule that applied. Prompt and result
+              content is not stored.
+            </p>
+          </div>
+          <div class="mt-14">
+            <div class="panel overflow-hidden">
               <!-- window chrome -->
               <div
                 class="flex items-center gap-4 border-b border-ink-700 bg-ink-850 px-4 py-2.5"
@@ -868,27 +1048,25 @@ allow <span class="tk-k">if</span> {
                 </div>
               </div>
             </div>
-            <p class="mt-4 text-center font-mono text-[11px] text-ink-500">
+            <p class="caption lg:ml-[25%]">
               The Cardea platform, shown with sample data.
             </p>
           </div>
         </div>
 
         <!-- Session traces -->
-        <div id="traces" class="mx-auto max-w-6xl px-4 pt-28 pb-28 sm:px-6">
-          <h3 class="text-2xl font-semibold tracking-tight text-ink-50">
-            Session traces
-          </h3>
-          <p class="mt-4 max-w-2xl text-base/7 text-ink-300 text-pretty">
-            Model calls, tool calls and requests appear in order, on one
-            timeline per session. When something goes wrong, you see which step
-            caused it.
-          </p>
-
-          <div class="panel mt-10 overflow-hidden">
-            <div
-              class="flex flex-wrap items-center justify-between gap-3 border-b border-ink-700 bg-ink-850 px-5 py-3 font-mono text-[11px]"
-            >
+        <div id="traces" class="wrap pt-24">
+          <div class="sec">
+            <p class="eyebrow">Session traces</p>
+            <h3 class="section-title">One timeline per session.</h3>
+            <p class="section-lead">
+              Model calls, tool calls and requests appear in order, on one
+              timeline per session. When something goes wrong, you see which
+              step caused it.
+            </p>
+          </div>
+          <div class="panel mt-14 overflow-hidden">
+            <div class="panel-head flex-wrap gap-3">
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span class="text-ink-50">session 2a1457d7…</span>
                 <span class="text-ink-400"
@@ -901,9 +1079,7 @@ allow <span class="tk-k">if</span> {
                   >3 model calls · 3 tool calls · 1 blocked · 17.4 s</span
                 >
               </div>
-              <span class="text-[10px] tracking-widest text-ink-500 uppercase"
-                >sample data</span
-              >
+              <span class="text-ink-500">sample data</span>
             </div>
             <div class="overflow-x-auto">
               <div class="min-w-[860px] font-mono text-[11.5px]">
@@ -1078,7 +1254,8 @@ allow <span class="tk-k">if</span> {
                           class="grid size-4 place-items-center rounded-full border border-deny bg-ink-950 text-[9px] text-deny"
                           >✕</span
                         ><span class="whitespace-nowrap text-deny"
-                          >blocked at cardea-proxy · domain not in allowlist</span
+                          >blocked at cardea-proxy · domain not in
+                          allowlist</span
                         >
                       </div>
                     </div>
@@ -1106,70 +1283,73 @@ allow <span class="tk-k">if</span> {
                 ></span
                 >tool run in the VM</span
               >
-              <span class="ml-auto">Prompt and result content is never stored.</span>
+              <span class="ml-auto"
+                >Prompt and result content is never stored.</span
+              >
             </div>
           </div>
         </div>
       </section>
 
       <!-- ───────────────────────── Adoption ───────────────────────── -->
-      <section id="adoption" class="border-t border-ink-800">
-        <div class="mx-auto max-w-6xl px-4 py-28 sm:px-6">
-          <p class="eyebrow">Adoption</p>
-          <h2 class="section-title max-w-2xl">
-            Run the agents you already have.
-          </h2>
-          <p class="section-lead">
-            The agent harness runs inside the VM unchanged and calls models over
-            the network, through the proxy. Claude Code, opencode, LangGraph or
-            your own harness work, with any model provider.
-          </p>
-
-          <ol class="mt-16 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-            <li class="border-t border-ink-700 pt-6">
-              <span class="font-mono text-xs text-keeper-400">01</span>
-              <h3 class="mt-3 font-semibold text-ink-50">Deploy Cardea</h3>
-              <p class="mt-2 text-sm/6 text-ink-300">
-                On a Kubernetes cluster with the Kata Containers runtime, or use
-                our service hosted in EU data centres.
-              </p>
-            </li>
-            <li class="border-t border-ink-700 pt-6">
-              <span class="font-mono text-xs text-keeper-400">02</span>
-              <h3 class="mt-3 font-semibold text-ink-50">
-                Package the agent
-              </h3>
-              <p class="mt-2 text-sm/6 text-ink-300">
-                Put your harness and its tools in an OCI image. No keys go in
-                the image.
-              </p>
-            </li>
-            <li class="border-t border-ink-700 pt-6">
-              <span class="font-mono text-xs text-keeper-400">03</span>
-              <h3 class="mt-3 font-semibold text-ink-50">Add keys and rules</h3>
-              <p class="mt-2 text-sm/6 text-ink-300">
-                Store credentials in the vault and write the rules for tools,
-                domains and models.
-              </p>
-            </li>
-            <li class="border-t border-ink-700 pt-6">
-              <span class="font-mono text-xs text-keeper-400">04</span>
-              <h3 class="mt-3 font-semibold text-ink-50">Start sessions</h3>
-              <p class="mt-2 text-sm/6 text-ink-300">
-                From the CLI, any gRPC client, Slack or a chat interface. Each
-                session gets a new VM.
-              </p>
-            </li>
-          </ol>
+      <section id="adoption" class="pt-24 lg:pt-32">
+        <div class="wrap">
+          <div class="sec">
+            <p class="eyebrow">Adoption</p>
+            <h2 class="section-title">Run the agents you already have.</h2>
+            <p class="section-lead">
+              The agent harness runs inside the VM unchanged and calls models
+              over the network, through the proxy. Claude Code, opencode,
+              LangGraph or your own harness work, with any model provider.
+            </p>
+            <ol
+              class="mt-16 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4"
+            >
+              <li class="border-t border-ink-600 pt-5">
+                <span class="step-n">1</span>
+                <h3 class="mt-6 font-semibold text-ink-50">Deploy Cardea</h3>
+                <p class="mt-2 text-[0.9375rem]/6 text-ink-400">
+                  On a Kubernetes cluster with the Kata Containers runtime, or
+                  use our service hosted in EU data centres.
+                </p>
+              </li>
+              <li class="border-t border-ink-600 pt-5">
+                <span class="step-n">2</span>
+                <h3 class="mt-6 font-semibold text-ink-50">
+                  Package the agent
+                </h3>
+                <p class="mt-2 text-[0.9375rem]/6 text-ink-400">
+                  Put your harness and its tools in an OCI image. No keys go in
+                  the image.
+                </p>
+              </li>
+              <li class="border-t border-ink-600 pt-5">
+                <span class="step-n">3</span>
+                <h3 class="mt-6 font-semibold text-ink-50">
+                  Add keys and rules
+                </h3>
+                <p class="mt-2 text-[0.9375rem]/6 text-ink-400">
+                  Store credentials in the vault and write the rules for tools,
+                  domains and models.
+                </p>
+              </li>
+              <li class="border-t border-ink-600 pt-5">
+                <span class="step-n">4</span>
+                <h3 class="mt-6 font-semibold text-ink-50">Start sessions</h3>
+                <p class="mt-2 text-[0.9375rem]/6 text-ink-400">
+                  From the CLI, any gRPC client, Slack or a chat interface. Each
+                  session gets a new VM.
+                </p>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
 
       <!-- ───────────────────────── Sovereignty ───────────────────────── -->
-      <section id="sovereignty" class="border-t border-ink-800 bg-ink-900/40">
-        <div
-          class="mx-auto grid max-w-6xl grid-cols-1 gap-14 px-4 py-28 sm:px-6 lg:grid-cols-[1fr_1.15fr]"
-        >
-          <div>
+      <section id="sovereignty" class="pt-24 lg:pt-32">
+        <div class="wrap">
+          <div class="sec">
             <p class="eyebrow">Open and sovereign</p>
             <h2 class="section-title">
               Open source, built in France, hosted in the EU.
@@ -1179,226 +1359,246 @@ allow <span class="tk-k">if</span> {
               your keys to another third party. With Cardea, you choose where
               sandboxes, keys and audit records live.
             </p>
+            <div class="mt-14">
+              <dl class="facts">
+                <div>
+                  <dt>Open source</dt>
+                  <dd>
+                    Read the code, audit it and run it yourself. No lock-in.
+                    <a
+                      href="https://github.com/cardeahq"
+                      class="mt-2 block font-medium text-ink-50 underline decoration-signal decoration-2 underline-offset-4 hover:text-signal"
+                      >View on GitHub</a
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt>EU data centres</dt>
+                  <dd>
+                    Our hosted service runs in the EU, operated from France.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Self-hosted if you prefer</dt>
+                  <dd>
+                    Run the control plane, proxy, vault and sandboxes on your
+                    own cloud or on-premises, with the same features.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Built for regulated work</dt>
+                  <dd>
+                    Supports the record-keeping required by the EU AI Act, GDPR
+                    and DORA.
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
-          <dl class="grid grid-cols-1 gap-x-10 gap-y-8 self-end sm:grid-cols-2">
-            <div class="border-t border-ink-700 pt-5">
-              <dt class="font-medium text-ink-50">Open source</dt>
-              <dd class="mt-2 text-sm/6 text-ink-400">
-                Read the code, audit it and run it yourself. No lock-in.
-                <a
-                  href="https://github.com/cardeahq/cardea-gateway"
-                  class="mt-2 block text-keeper-400 hover:text-keeper-300"
-                  >View on GitHub <span aria-hidden="true">→</span></a
-                >
-              </dd>
-            </div>
-            <div class="border-t border-ink-700 pt-5">
-              <dt class="font-medium text-ink-50">EU data centres</dt>
-              <dd class="mt-2 text-sm/6 text-ink-400">
-                Our hosted service runs in the EU, operated from France.
-              </dd>
-            </div>
-            <div class="border-t border-ink-700 pt-5">
-              <dt class="font-medium text-ink-50">Self-hosted if you prefer</dt>
-              <dd class="mt-2 text-sm/6 text-ink-400">
-                Run the control plane, proxy, vault and sandboxes on your own
-                cloud or on-premises, with the same features.
-              </dd>
-            </div>
-            <div class="border-t border-ink-700 pt-5">
-              <dt class="font-medium text-ink-50">Built for regulated work</dt>
-              <dd class="mt-2 text-sm/6 text-ink-400">
-                Supports the record-keeping required by the EU AI Act, GDPR and
-                DORA.
-              </dd>
-            </div>
-          </dl>
         </div>
       </section>
 
       <!-- ───────────────────────── Pilot / CTA ───────────────────────── -->
-      <section id="pilot" class="border-t border-ink-800">
-        <div
-          class="mx-auto grid max-w-6xl grid-cols-1 gap-14 px-4 py-28 sm:px-6 lg:grid-cols-2"
-        >
-          <div>
+      <section id="pilot" class="pt-24 lg:pt-32">
+        <div class="wrap">
+          <div class="sec">
             <p class="eyebrow">Pilot</p>
-            <h2 class="section-title">Start a 30-day pilot.</h2>
-            <p class="section-lead">
-              One agent, one workflow, in a Cardea sandbox on your
-              infrastructure or ours. We are working with a small number of
-              design partners in healthcare, legal, finance and software.
-            </p>
-            <p class="mt-6 max-w-2xl text-sm/6 text-ink-400">
-              We also help with packaging your agent, writing rules and rollout.
-            </p>
-          </div>
-
-          <div class="panel p-7">
-            <form
-              action="https://api.web3forms.com/submit"
-              method="post"
-              class="space-y-5"
-              id="pilot-form"
-            >
-              <!-- Web3Forms delivers submissions to contact@cardeahq.com; the key is public by design. -->
-              <input
-                type="hidden"
-                name="access_key"
-                value="02e21ad5-fab9-4d67-828c-ed93c663966e"
-              />
-              <input
-                type="hidden"
-                name="subject"
-                value="Cardea pilot request"
-              />
-              <input type="hidden" name="from_name" value="cardeahq.com" />
-              <input
-                type="checkbox"
-                name="botcheck"
-                class="hidden"
-                tabindex="-1"
-                autocomplete="off"
-              />
-              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <label class="block text-sm text-ink-200"
-                  >Name
-                  <input
-                    name="name"
-                    required
-                    autocomplete="name"
-                    class="field"
-                  />
-                </label>
-                <label class="block text-sm text-ink-200"
-                  >Work email
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    autocomplete="email"
-                    class="field"
-                    placeholder="you@company.eu"
-                  />
-                </label>
-              </div>
-              <label class="block text-sm text-ink-200"
-                >Organisation
-                <input
-                  name="organisation"
-                  required
-                  autocomplete="organization"
-                  class="field"
-                />
-              </label>
-              <label class="block text-sm text-ink-200"
-                >Sector
-                <select name="sector" class="field">
-                  <option>Healthcare</option>
-                  <option>Legal</option>
-                  <option>Finance / insurance</option>
-                  <option>Software</option>
-                  <option>Public sector</option>
-                  <option>Other</option>
-                </select>
-              </label>
-              <label class="block text-sm text-ink-200"
-                >Which agents would you run in Cardea?
-                <textarea
-                  name="context"
-                  rows="3"
-                  class="field"
-                  placeholder="e.g. Claude Code for 40 engineers, with access to GitHub and our internal APIs"
-                ></textarea>
-              </label>
-              <div
-                class="flex flex-wrap items-center justify-between gap-4 pt-1"
-              >
-                <p class="max-w-xs text-xs/5 text-ink-500">
-                  We use this only to reply to you. No newsletter, no resale.
+            <div class="grid grid-cols-1 gap-12 xl:grid-cols-[1fr_1.3fr]">
+              <div>
+                <h2 class="section-title">Start a 30-day pilot.</h2>
+                <p class="section-lead">
+                  One agent, one workflow, in a Cardea sandbox on your
+                  infrastructure or ours. We are working with a small number of
+                  design partners in healthcare, legal, finance and software.
                 </p>
-                <button type="submit" class="btn-primary disabled:opacity-60">
-                  Request a pilot
-                  <span class="pilot-sending hidden font-mono text-xs">…</span>
-                </button>
+                <p class="mt-6 max-w-[38rem] text-[0.9375rem]/6 text-ink-400">
+                  We also help with packaging your agent, writing rules and
+                  rollout.
+                </p>
               </div>
-              <div id="pilot-result" aria-live="polite"></div>
-            </form>
+              <div class="panel p-6 sm:p-8">
+                <form
+                  action="https://api.web3forms.com/submit"
+                  method="post"
+                  class="space-y-5"
+                  id="pilot-form"
+                >
+                  <!-- Web3Forms delivers submissions to contact@cardeahq.com; the key is public by design. -->
+                  <input
+                    type="hidden"
+                    name="access_key"
+                    value="02e21ad5-fab9-4d67-828c-ed93c663966e"
+                  />
+                  <input
+                    type="hidden"
+                    name="subject"
+                    value="Cardea pilot request"
+                  />
+                  <input type="hidden" name="from_name" value="cardeahq.com" />
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    class="hidden"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <label class="block text-sm text-ink-200"
+                      >Name
+                      <input
+                        name="name"
+                        required
+                        autocomplete="name"
+                        class="field"
+                      />
+                    </label>
+                    <label class="block text-sm text-ink-200"
+                      >Work email
+                      <input
+                        name="email"
+                        type="email"
+                        required
+                        autocomplete="email"
+                        class="field"
+                        placeholder="you@company.eu"
+                      />
+                    </label>
+                  </div>
+                  <label class="block text-sm text-ink-200"
+                    >Organisation
+                    <input
+                      name="organisation"
+                      required
+                      autocomplete="organization"
+                      class="field"
+                    />
+                  </label>
+                  <label class="block text-sm text-ink-200"
+                    >Sector
+                    <select name="sector" class="field">
+                      <option>Healthcare</option>
+                      <option>Legal</option>
+                      <option>Finance / insurance</option>
+                      <option>Software</option>
+                      <option>Public sector</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label class="block text-sm text-ink-200"
+                    >Which agents would you run in Cardea?
+                    <textarea
+                      name="context"
+                      rows="3"
+                      class="field"
+                      placeholder="e.g. Claude Code for 40 engineers, with access to GitHub and our internal APIs"
+                    ></textarea>
+                  </label>
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-4 pt-1"
+                  >
+                    <p class="max-w-xs text-xs/5 text-ink-500">
+                      We use this only to reply to you. No newsletter, no
+                      resale.
+                    </p>
+                    <button
+                      type="submit"
+                      class="btn-primary disabled:opacity-60"
+                    >
+                      Request a pilot
+                      <span class="pilot-sending hidden font-mono text-xs"
+                        >…</span
+                      >
+                    </button>
+                  </div>
+                  <div id="pilot-result" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
     <!-- ───────────────────────── Footer ───────────────────────── -->
-    <footer class="border-t border-ink-800 bg-ink-950">
-      <div
-        class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-start md:justify-between"
-      >
-        <div class="max-w-sm">
-          <img src="assets/cardea-logo.svg" alt="Cardea" class="h-16 w-auto" />
-          <p class="mt-4 text-sm/6 text-ink-400">
-            Secure sandboxes for AI agents. Open source, built in France.
-          </p>
-        </div>
-        <div class="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3">
-          <div>
-            <p class="font-mono text-xs text-ink-500">product</p>
-            <ul class="mt-3 space-y-2 text-ink-300">
-              <li>
-                <a href="#sandbox" class="hover:text-ink-50">Sandbox</a>
-              </li>
-              <li>
-                <a href="#policies" class="hover:text-ink-50">Policy rules</a>
-              </li>
-              <li>
-                <a href="#secrets" class="hover:text-ink-50">Secrets</a>
-              </li>
-              <li>
-                <a href="#observability" class="hover:text-ink-50"
-                  >Observability</a
-                >
-              </li>
-              <li>
-                <a href="#traces" class="hover:text-ink-50">Session traces</a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p class="font-mono text-xs text-ink-500">trust</p>
-            <ul class="mt-3 space-y-2 text-ink-300">
-              <li>
-                <a href="#sovereignty" class="hover:text-ink-50">Sovereignty</a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/cardeahq/cardea-gateway"
-                  class="hover:text-ink-50"
-                  >GitHub</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p class="font-mono text-xs text-ink-500">contact</p>
-            <ul class="mt-3 space-y-2 text-ink-300">
-              <li>
-                <a href="#pilot" class="hover:text-ink-50">Request a pilot</a>
-              </li>
-              <li>
-                <a href="mailto:contact@cardeahq.com" class="hover:text-ink-50"
-                  >contact@cardeahq.com</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="border-t border-ink-800">
+    <footer class="bg-ink-950">
+      <div class="wrap">
         <div
-          class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-4 py-5 font-mono text-[11px] text-ink-500 sm:px-6"
+          class="grid grid-cols-1 gap-10 border-t-2 border-ink-50 py-12 lg:grid-cols-12 lg:gap-x-8"
         >
-          <span>© 2026 Cardea · cardeahq.com · site preview</span>
-          <span>no cookies · no trackers</span>
+          <div class="lg:col-span-3">
+            <img
+              src="assets/cardea-logo.svg"
+              alt="Cardea"
+              class="h-14 w-auto"
+            />
+            <p class="mt-4 text-[0.9375rem]/6 text-ink-400">
+              Secure sandboxes for AI agents. Open source, built in France.
+            </p>
+          </div>
+          <div
+            class="grid grid-cols-2 gap-10 text-[0.9375rem] sm:grid-cols-3 lg:col-span-9 lg:col-start-4"
+          >
+            <div>
+              <p class="font-semibold text-ink-50">Product</p>
+              <ul class="mt-3 space-y-2 text-ink-400">
+                <li>
+                  <a href="#sandbox" class="hover:text-ink-50">Sandbox</a>
+                </li>
+                <li>
+                  <a href="#policies" class="hover:text-ink-50">Policy rules</a>
+                </li>
+                <li>
+                  <a href="#secrets" class="hover:text-ink-50">Secrets</a>
+                </li>
+                <li>
+                  <a href="#observability" class="hover:text-ink-50"
+                    >Observability</a
+                  >
+                </li>
+                <li>
+                  <a href="#traces" class="hover:text-ink-50">Session traces</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-semibold text-ink-50">Trust</p>
+              <ul class="mt-3 space-y-2 text-ink-400">
+                <li>
+                  <a href="#sovereignty" class="hover:text-ink-50"
+                    >Sovereignty</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/cardeahq"
+                    class="hover:text-ink-50"
+                    >GitHub</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-semibold text-ink-50">Contact</p>
+              <ul class="mt-3 space-y-2 text-ink-400">
+                <li>
+                  <a href="#pilot" class="hover:text-ink-50">Request a pilot</a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:contact@cardeahq.com"
+                    class="hover:text-ink-50"
+                    >contact@cardeahq.com</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div
+          class="flex flex-wrap justify-between gap-3 border-t border-ink-700 py-5 text-sm text-ink-500"
+        >
+          <span>© 2026 Cardea, cardeahq.com. Site preview.</span>
+          <span>No cookies, no trackers.</span>
         </div>
       </div>
     </footer>
