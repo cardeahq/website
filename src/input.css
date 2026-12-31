@@ -411,3 +411,41 @@ svg [stroke="#1fae9c" i] { stroke: var(--color-keeper-500); }
 .hiw-blocked text { fill: var(--color-deny); }
 .hiw-key rect { fill: var(--color-alert); }
 .hiw-key text { fill: var(--color-ink-950); font-size: 9.5px; font-weight: 600; }
+
+/* Run / Monitor / Govern illustrations under the hero. */
+.art-bg { fill: var(--color-ink-900); }
+.art-box, .art-wall { fill: var(--color-ink-950); stroke: var(--color-ink-600); stroke-width: 1.25; }
+.art-text { fill: var(--color-ink-50); font: 500 11.5px var(--font-mono); }
+.art-line { fill: none; stroke: var(--color-ink-500); stroke-width: 1.5; }
+.art-on { fill: var(--color-signal); }
+.art-mid { fill: color-mix(in srgb, var(--color-signal) 55%, var(--color-ink-900)); }
+.art-low { fill: color-mix(in srgb, var(--color-signal) 25%, var(--color-ink-900)); }
+.art-off { fill: var(--color-ink-800); }
+.art-grid { stroke: var(--color-ink-800); }
+.art-axis { stroke: var(--color-ink-50); stroke-width: 2; }
+.art-pass { stroke: var(--color-signal); stroke-width: 2.5; }
+.art-tip { fill: var(--color-signal); }
+.art-stop { fill: none; stroke: var(--color-deny); stroke-width: 2.5; }
+.art-bad { fill: var(--color-deny); }
+.art-gate { fill: var(--color-ink-50); }
+.art-gate-text { fill: var(--color-ink-950); font: 500 13px var(--font-mono); }
+
+/* Govern: what the example policy decides for three requests. */
+.flow-node { fill: var(--color-ink-950); stroke: var(--color-ink-600); stroke-width: 1.25; }
+.flow-out { fill: none; stroke: var(--color-ink-600); stroke-width: 1.25; stroke-dasharray: 4 3; }
+.flow-name { fill: var(--color-ink-50); font-size: 14px; }
+.flow-name.is-off { fill: var(--color-ink-500); }
+.flow-sub { fill: var(--color-ink-500); font-size: 12px; }
+.flow-ok { stroke: var(--color-signal); stroke-width: 2.25; }
+.flow-tip { fill: var(--color-signal); }
+.flow-deny { fill: none; stroke: var(--color-deny); stroke-width: 2.25; }
+.flow-ghost { stroke: var(--color-ink-600); stroke-width: 1.25; stroke-dasharray: 3 4; }
+.flow-rule { fill: var(--color-deny); font-size: 12px; }
+.flow-pass { fill: var(--color-allow); font-size: 12px; }
+.flow-gate { fill: var(--color-signal); }
+.flow-gate-name { fill: #fff; font: 600 17px var(--font-sans); }
+.flow-gate-sub { fill: #fff; font-size: 12px; }
+/* The allowed request travels through; the gate, drawn last, hides it midway. */
+.flow-dot { fill: var(--color-signal); animation: flow-go 3.2s ease-in-out infinite; }
+@keyframes flow-go { 0% { transform: none; } 70%, 100% { transform: translateX(498px); } }
+@media (prefers-reduced-motion: reduce) { .flow-dot { display: none; } }
