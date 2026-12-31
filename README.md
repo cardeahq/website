@@ -2,6 +2,9 @@
 
 A static site built with Tailwind CSS v4 and HTMX. It needs no framework and no server-side code.
 
+The page presents Cardea as a platform for secure agentic AI, in three parts: **Run** (`#sandbox`, remote agents
+on Cardea Cloud), **Monitor** (`#observability`, agents, tools and tokens) and **Govern** (`#policies`, Rego policies).
+
 ## Develop
 
 ```sh
@@ -26,7 +29,7 @@ Deploy the `public/` directory to any static host.
 | `src/input.css` | Tailwind entry: theme tokens (ink / keeper / signal palette), 12-column section grid, components, self-hosted fonts |
 | `public/index.html` | The page |
 | `public/partials/app-records.html` | Platform preview: audit log, one record per request through cardea-proxy (HTMX-loaded) |
-| `public/partials/app-usage.html` | Platform preview: token usage per day, agent and trigger (HTMX-loaded) |
+| `public/partials/app-usage.html` | Platform preview, default view: tokens per day, agent and trigger, and tool calls (HTMX-loaded) |
 | `public/assets/js/site.js` | Hero sandbox animation, sample-record generators for the platform views, tab sync, pilot-form fallback |
 
 ## Sovereignty by construction

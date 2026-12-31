@@ -84,10 +84,10 @@ const AGENTS = {
 const STAGES = ["session", "rules", "key", "audit"];
 const STAGE_LABEL = { session: "session token", rules: "OPA rules", key: "add API key", audit: "audit" };
 const DENIALS = [
-  { agent: "build-bot",     kind: "MCP",  dest: "github-mcp",        what: "delete_repository",    status: 403, stage: "rules",   rule: "cardea.tools.allowed",   reason: "tool not allowed for build-bot" },
-  { agent: "build-bot",     kind: "HTTP", dest: "paste.example.net", what: "POST /",               status: 403, stage: "rules",   rule: "cardea.egress.domains",  reason: "domain not in allowlist" },
-  { agent: "support-bot",   kind: "LLM",  dest: "api.openai.com",    what: "gpt-5",                status: 403, stage: "rules",   rule: "cardea.models.allowed",  reason: "model not approved for support-bot" },
-  { agent: "claims-triage", kind: "MCP",  dest: "docs-mcp",          what: "export_all",           status: 403, stage: "rules",   rule: "cardea.tools.allowed",   reason: "tool not allowed for claims-triage" },
+  { agent: "build-bot",     kind: "MCP",  dest: "github-mcp",        what: "delete_repository",    status: 403, stage: "rules",   rule: "tool-not-allowed",   reason: "tool not allowed for build-bot" },
+  { agent: "build-bot",     kind: "HTTP", dest: "paste.example.net", what: "POST /",               status: 403, stage: "rules",   rule: "domain-not-allowed",  reason: "domain not in allowlist" },
+  { agent: "support-bot",   kind: "LLM",  dest: "api.openai.com",    what: "gpt-5",                status: 403, stage: "rules",   rule: "model-not-allowed",  reason: "model not approved for support-bot" },
+  { agent: "claims-triage", kind: "MCP",  dest: "docs-mcp",          what: "export_all",           status: 403, stage: "rules",   rule: "tool-not-allowed",   reason: "tool not allowed for claims-triage" },
   { agent: "support-bot",   kind: "LLM",  dest: "api.mistral.ai",    what: "mistral-large-latest", status: 401, stage: "session", rule: null,                     reason: "session token revoked: the session has ended" },
 ];
 
@@ -259,6 +259,17 @@ const USAGE_SOURCES = [
   { agent: "intake-bot",    base: 0.18e6, weekend: 0.5, triggers: ["chat ui"] },
 ];
 
+// Tool calls per model call, by agent.
+const USAGE_TOOLS = {
+  "claude-code":   { Bash: 0.34, Read: 0.42, Edit: 0.18, get_issue: 0.05 },
+  "opencode":      { Bash: 0.3, Read: 0.38, Edit: 0.16 },
+  "build-bot":     { Bash: 0.4, get_file_contents: 0.26, create_pull_request: 0.04 },
+  "review-bot":    { get_file_contents: 0.45, add_review_comment: 0.2 },
+  "support-bot":   { search_tickets: 0.5, draft_reply: 0.3 },
+  "claims-triage": { ocr_document: 0.6 },
+  "intake-bot":    { create_ticket: 0.4 },
+};
+
 // Seeded, so the sample looks the same on every visit.
 function makeUsage(days) {
   let s = 0x9e3779b9;
@@ -319,6 +330,15 @@ function usageRowHTML(kind, id, value, total, max, pressed) {
   </button></li>`;
 }
 
+// Read-only: a tool has calls, not tokens, so it does not filter the chart.
+function toolRowHTML(name, calls, max) {
+  return `<li class="flex items-center gap-3 px-2 py-1">
+    <span class="w-32 truncate text-ink-100">${esc(name)}</span>
+    <span class="relative h-1.5 flex-1 overflow-hidden rounded-full bg-ink-800"><span class="absolute inset-y-0 left-0 rounded-full bg-keeper-500" style="width:${((100 * calls) / max).toFixed(1)}%"></span></span>
+    <span class="w-12 text-right text-ink-200">${calls.toLocaleString("en")}</span>
+  </li>`;
+}
+
 function initUsage(root) {
   const { dates, rows } = makeUsage(30);
   const days = root.querySelector("[data-usage-days]");
@@ -351,7 +371,7 @@ function initUsage(root) {
       <span><span class="text-ink-50">${fmtTok(input + output)}</span> tokens</span>
       <span><span class="text-ink-50">${fmtTok(input)}</span> sent</span>
       <span><span class="text-ink-50">${fmtTok(output)}</span> received</span>
-      <span><span class="text-ink-50">${calls.toLocaleString("en")}</span> calls</span>
+      <span><span class="text-ink-50">${calls.toLocaleString("en")}</span> model calls</span>
       <span><span class="text-ink-50">${fmtTok((input + output) / range)}</span> / day</span>
       ${sel ? `<button type="button" class="agent-chip ml-auto" data-clear aria-pressed="true">${sel.kind}: ${esc(sel.id)} ✕</button>` : ""}`;
 
@@ -367,6 +387,13 @@ function initUsage(root) {
     const agentTotal = agents.reduce((a, [, v]) => a + v, 0);
     root.querySelector("[data-usage-agents]").innerHTML = agents
       .map(([id, v]) => usageRowHTML("agent", id, v, agentTotal, agents[0][1], sel?.kind === "agent" && sel.id === id)).join("");
+
+    const toolCalls = new Map();
+    for (const r of shown) for (const [name, share] of Object.entries(USAGE_TOOLS[r.agent])) {
+      toolCalls.set(name, (toolCalls.get(name) ?? 0) + r.calls * share);
+    }
+    const tools = [...toolCalls].map(([name, n]) => [name, Math.round(n)]).sort((a, b) => b[1] - a[1]).slice(0, 9);
+    root.querySelector("[data-usage-tools]").innerHTML = tools.map(([name, n]) => toolRowHTML(name, n, tools[0][1])).join("");
 
     const triggerRows = sel?.kind === "agent" ? shown : inRange;
     const triggers = sumBy(triggerRows, "trigger");

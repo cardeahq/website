@@ -2,7 +2,7 @@
   <div class="flex items-center justify-between gap-4 border-b border-ink-800 px-5 py-3">
     <div>
       <h3 class="text-sm font-semibold text-ink-50">Usage</h3>
-      <p class="font-mono text-[11px] whitespace-nowrap text-ink-500">model tokens through cardea-proxy · per day, agent and trigger</p>
+      <p class="font-mono text-[11px] whitespace-nowrap text-ink-500">agents, tools and tokens through cardea-proxy</p>
     </div>
     <div class="flex items-center gap-1.5 font-mono text-[11px] whitespace-nowrap">
       <span class="text-ink-500">range</span>
@@ -22,13 +22,17 @@
     <div data-usage-days class="mt-1"></div>
   </div>
 
-  <div class="grid flex-1 grid-cols-2 font-mono text-[11px]">
+  <div class="grid flex-1 grid-cols-3 font-mono text-[11px]">
     <div class="border-r border-ink-800 px-3 py-3">
-      <p class="px-2 text-[10px] tracking-widest text-ink-500 uppercase">per agent</p>
+      <p class="px-2 text-[10px] tracking-widest text-ink-500 uppercase">tokens per agent</p>
       <ul data-usage-agents class="mt-2 space-y-0.5"></ul>
     </div>
+    <div class="border-r border-ink-800 px-3 py-3">
+      <p class="px-2 text-[10px] tracking-widest text-ink-500 uppercase">tool calls</p>
+      <ul data-usage-tools class="mt-2 space-y-0.5"></ul>
+    </div>
     <div class="px-3 py-3">
-      <p class="px-2 text-[10px] tracking-widest text-ink-500 uppercase">per trigger</p>
+      <p class="px-2 text-[10px] tracking-widest text-ink-500 uppercase">tokens per trigger</p>
       <ul data-usage-triggers class="mt-2 space-y-0.5"></ul>
     </div>
   </div>

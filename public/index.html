@@ -15,10 +15,10 @@
                base-uri 'self';
                form-action 'self' https://api.web3forms.com"
     />
-    <title>Cardea — Secure sandboxes for AI agents</title>
+    <title>Cardea — The platform for secure agentic AI</title>
     <meta
       name="description"
-      content="Cardea runs AI agents in isolated microVMs with no file system access, no API keys and a single controlled route to the network. Open source, built in France and hosted in the EU."
+      content="Run AI agents remotely in isolated sandboxes on Cardea Cloud, monitor the agents, tools and tokens you use, and govern them with Rego policies. Open source, built in France and hosted in the EU."
     />
     <meta name="theme-color" content="#4f47f5" />
     <link rel="icon" href="assets/cardea-icon.svg" type="image/svg+xml" />
@@ -57,10 +57,10 @@
           <img src="assets/cardea-logo.svg" alt="Cardea" class="h-11 w-auto" />
         </a>
         <div class="hidden items-center gap-7 lg:flex">
-          <a href="#sandbox" class="nav-link">Sandbox</a>
-          <a href="#policies" class="nav-link">Policies</a>
-          <a href="#secrets" class="nav-link">Secrets</a>
-          <a href="#observability" class="nav-link">Observability</a>
+          <a href="#sandbox" class="nav-link">Run</a>
+            <a href="#observability" class="nav-link">Monitor</a>
+            <a href="#policies" class="nav-link">Govern</a>
+            <a href="#secrets" class="nav-link">Secrets</a>
           <a href="#adoption" class="nav-link">Adoption</a>
           <a href="#sovereignty" class="nav-link">Sovereignty</a>
         </div>
@@ -167,16 +167,16 @@
           <h1
             class="display text-[3.25rem]/[0.95] text-balance sm:text-7xl/[0.93] lg:text-[clamp(5rem,8.6vw,8.25rem)]/[0.9]"
           >
-            Secure sandboxes for AI&nbsp;agents.
+            The platform for secure agentic&nbsp;AI.
           </h1>
           <div
             class="mt-16 grid grid-cols-1 gap-10 border-t-2 border-ink-50 pt-6 lg:mt-24 lg:grid-cols-12 lg:gap-x-8"
           >
             <p class="text-xl/8 text-ink-200 text-pretty lg:col-span-6">
-              Cardea runs each agent session in its own microVM. The VM has no
-              access to your file system and holds no API keys. Its only network
-              route is cardea-proxy, which checks every request against your
-              rules, adds the credentials it needs, and records it.
+              Run your AI agents remotely on Cardea Cloud, each in its own
+              isolated sandbox. Monitor the agents, tools and tokens your teams
+              use. Govern what every agent may do with policies written in
+              Rego.
             </p>
             <ul
               class="space-y-1 font-medium text-ink-50 lg:col-span-2 lg:col-start-8"
@@ -204,18 +204,58 @@
               >
             </div>
           </div>
+          <ul class="mt-20 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-3">
+            <li class="border-t border-ink-600 pt-5">
+              <h2 class="display text-4xl/none">Run</h2>
+              <p class="mt-5 text-ink-300 text-pretty">
+                Start agents on Cardea Cloud from the CLI, your app or Slack.
+                Each session gets its own microVM, with no access to your files
+                and no API keys inside.
+              </p>
+              <a
+                href="#sandbox"
+                class="mt-5 inline-block font-medium text-ink-50 underline decoration-signal decoration-2 underline-offset-4 hover:text-signal"
+                >Remote agents</a
+              >
+            </li>
+            <li class="border-t border-ink-600 pt-5">
+              <h2 class="display text-4xl/none">Monitor</h2>
+              <p class="mt-5 text-ink-300 text-pretty">
+                See which agents are active, which tools they call and how many
+                tokens they use. Every request leaves an audit record.
+              </p>
+              <a
+                href="#observability"
+                class="mt-5 inline-block font-medium text-ink-50 underline decoration-signal decoration-2 underline-offset-4 hover:text-signal"
+                >AI usage</a
+              >
+            </li>
+            <li class="border-t border-ink-600 pt-5">
+              <h2 class="display text-4xl/none">Govern</h2>
+              <p class="mt-5 text-ink-300 text-pretty">
+                Write Rego policies that decide which tools, domains and models
+                each agent may use. Every request is checked before it leaves.
+              </p>
+              <a
+                href="#policies"
+                class="mt-5 inline-block font-medium text-ink-50 underline decoration-signal decoration-2 underline-offset-4 hover:text-signal"
+                >Policy rules</a
+              >
+            </li>
+          </ul>
         </div>
       </section>
 
-      <!-- ───────────────────────── Sandbox ───────────────────────── -->
+      <!-- ───────────────────────── Run: remote agents in sandboxes ───────────────────────── -->
       <section id="sandbox" class="pt-24 lg:pt-32">
         <div class="wrap">
           <div class="sec">
-            <p class="eyebrow">Sandbox</p>
-            <h2 class="section-title">One microVM per agent.</h2>
+            <p class="eyebrow">Run</p>
+            <h2 class="section-title">Run agents remotely, in secure sandboxes.</h2>
             <p class="section-lead">
-              A session starts from the Cardea CLI, any gRPC client, Slack or a
-              chat interface. Cardea creates a microVM for it, runs your agent
+              Agents run on Cardea Cloud, not on laptops or shared servers. Start
+              a session from the Cardea CLI, any gRPC client, Slack or a chat
+              interface. Cardea creates a microVM for it, runs your agent
               harness and its tools inside, and destroys the VM when the session
               ends.
             </p>
@@ -250,6 +290,21 @@
             <div class="lg:col-span-9 lg:col-start-4">
               <div class="mt-16">
                 <dl class="facts">
+                  <div>
+                    <dt>Remote sessions</dt>
+                    <dd>
+                      Start an agent, disconnect, and come back to its logs
+                      later. It keeps running in the cloud.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Versioned agents</dt>
+                    <dd>
+                      Describe an agent once in a YAML manifest: image, harness,
+                      resources, tools and policy. Each session runs one exact
+                      version.
+                    </dd>
+                  </div>
                   <div>
                     <dt>Hardware isolation</dt>
                     <dd>
@@ -501,7 +556,7 @@
                 <!-- 2 · Cardea platform: the control plane starts each agent in a sandbox whose only exit is its proxy -->
                 <g class="z-plat">
                   <text x="226" y="26" class="hiw-label">
-                    2 · Cardea platform · hosted in the EU
+                    2 · Cardea Cloud · hosted in the EU
                   </text>
                   <g class="hiw-node hiw-gate">
                     <rect x="236" y="130" width="110" height="80" rx="10" />
@@ -771,173 +826,48 @@
         </div>
       </section>
 
-      <!-- ───────────────────────── Policy rules ───────────────────────── -->
-      <section id="policies" class="pt-24 lg:pt-32">
-        <div class="wrap">
-          <div class="sec">
-            <p class="eyebrow">Policy rules</p>
-            <h2 class="section-title">
-              Decide which tools each agent may call.
-            </h2>
-            <p class="section-lead">
-              cardea-proxy evaluates every outbound request with Open Policy
-              Agent before it leaves. Rules are written in Rego and can match on
-              the agent, the session, the destination, the model, and the tool
-              name and arguments.
-            </p>
-            <div class="mt-14 grid grid-cols-1 gap-12 xl:grid-cols-[1fr_1.3fr]">
-              <dl class="facts self-start xl:!grid-cols-1">
-                <div>
-                  <dt>MCP and tool calls</dt>
-                  <dd>
-                    Allow a tool for one agent, refuse it for another, or allow
-                    it only with certain arguments.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Domains</dt>
-                  <dd>
-                    List the hosts an agent may reach. Everything else is
-                    refused.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Models</dt>
-                  <dd>
-                    Choose which providers and models each agent may call.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Denied requests</dt>
-                  <dd>
-                    A denied request never leaves the proxy. The agent gets a
-                    403, and the audit record names the rule that matched.
-                  </dd>
-                </div>
-              </dl>
-              <div class="panel self-start overflow-hidden">
-                <div class="panel-head">
-                  <span>policies/tools.rego</span
-                  ><span class="text-ink-500">example</span>
-                </div>
-                <pre
-                  class="code p-5"
-                ><code><span class="tk-k">package</span> cardea.tools
-
-<span class="tk-k">default</span> allow := <span class="tk-n">false</span>
-
-<span class="tk-c"># support-bot reads tickets and drafts replies.</span>
-allow <span class="tk-k">if</span> {
-    input.agent == <span class="tk-s">"support-bot"</span>
-    input.tool.name <span class="tk-k">in</span> {
-        <span class="tk-s">"search_tickets"</span>,
-        <span class="tk-s">"get_ticket"</span>,
-        <span class="tk-s">"draft_reply"</span>,
-    }
-}
-
-<span class="tk-c"># build-bot uses GitHub, but cannot delete a repository.</span>
-allow <span class="tk-k">if</span> {
-    input.agent == <span class="tk-s">"build-bot"</span>
-    input.destination == <span class="tk-s">"github-mcp"</span>
-    input.tool.name != <span class="tk-s">"delete_repository"</span>
-}</code></pre>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ───────────────────────── Secrets ───────────────────────── -->
-      <section id="secrets" class="pt-24 lg:pt-32">
-        <div class="wrap">
-          <div class="sec">
-            <p class="eyebrow">Secret management</p>
-            <h2 class="section-title">Keep API keys out of the agent.</h2>
-            <p class="section-lead">
-              Keys for model providers, MCP servers and internal APIs are stored
-              in a vault (OpenBao) that only cardea-proxy can read. The agent
-              never receives them, so a prompt injection or a compromised tool
-              has no key to send anywhere.
-            </p>
-            <div class="mt-14 grid grid-cols-1 gap-12 xl:grid-cols-[1fr_1.3fr]">
-              <dl class="facts self-start xl:!grid-cols-1">
-                <div>
-                  <dt>One place for keys</dt>
-                  <dd>
-                    Keys are no longer copied into agent images, environment
-                    variables or CI settings.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Scoped per agent</dt>
-                  <dd>
-                    Each agent gets the credentials for the destinations its
-                    rules allow, and no others.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Rotation</dt>
-                  <dd>
-                    Rotate a key in the vault. The next request uses it, with no
-                    image to rebuild.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Short-lived tokens</dt>
-                  <dd>
-                    The session token only works through the proxy, and is
-                    revoked when the session ends.
-                  </dd>
-                </div>
-              </dl>
-              <div class="self-start">
-                <div class="panel overflow-hidden">
-                  <div class="panel-head">
-                    <span>sent by the agent, in the VM</span
-                    ><span class="text-ink-500">example</span>
-                  </div>
-                  <pre
-                    class="code p-5"
-                  ><code><span class="tk-k">POST</span> https://api.anthropic.com/v1/messages
-<span class="tk-k">x-cardea-session:</span> <span class="tk-s">cst_7f3a9c…</span>
-<span class="tk-c"># no API key</span></code></pre>
-                </div>
-                <p
-                  class="border-x border-ink-700 px-5 py-4 font-mono text-[11px] text-ink-400"
-                >
-                  <span aria-hidden="true" class="text-signal">↓</span>
-                  cardea-proxy: token checked, rules passed, key read from the
-                  vault
-                </p>
-                <div class="panel overflow-hidden">
-                  <div class="panel-head">
-                    <span>forwarded by cardea-proxy</span
-                    ><span class="text-ink-500">example</span>
-                  </div>
-                  <pre
-                    class="code p-5"
-                  ><code><span class="tk-k">POST</span> https://api.anthropic.com/v1/messages
-<span class="tk-k">x-api-key:</span> <span class="tk-n">sk-ant-••••••••</span>  <span class="tk-c"># vault: anthropic/prod</span></code></pre>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ───────────────────────── Observability ───────────────────────── -->
+      <!-- ───────────────────────── Monitor: usage, audit log, traces ───────────────────────── -->
       <section id="observability" class="pt-24 lg:pt-32">
         <div class="wrap">
           <div class="sec">
-            <p class="eyebrow">Observability</p>
-            <h2 class="section-title">See every request your agents make.</h2>
+            <p class="eyebrow">Monitor</p>
+            <h2 class="section-title">See how your organisation uses AI.</h2>
             <p class="section-lead">
-              Every request through cardea-proxy produces an audit record tied
-              to its session: model calls, MCP tool calls and HTTP requests,
-              with the decision and the rule that applied. Prompt and result
-              content is not stored.
+              Cardea shows which agents run, what they call and what they
+              consume. The figures come from the requests that pass through
+              cardea-proxy, so there is nothing to add to your agents. Prompt
+              and result content is not stored.
             </p>
+            <dl class="facts mt-14">
+              <div>
+                <dt>Agents</dt>
+                <dd>
+                  Which agents are active, what started them, and how many
+                  sessions and requests each one makes.
+                </dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>
+                  Which MCP servers and tools each agent calls, how often, and
+                  which calls were refused.
+                </dd>
+              </div>
+              <div>
+                <dt>Models and tokens</dt>
+                <dd>
+                  Tokens sent and received per day, by agent and by what
+                  triggered the session.
+                </dd>
+              </div>
+              <div>
+                <dt>Audit log</dt>
+                <dd>
+                  One record per request, tied to its session, with the decision
+                  and the rule that applied.
+                </dd>
+              </div>
+            </dl>
           </div>
           <div class="mt-14">
             <div class="panel overflow-hidden">
@@ -996,21 +926,21 @@ allow <span class="tk-k">if</span> {
                         role="tab"
                         aria-selected="true"
                         class="app-nav"
-                        hx-get="partials/app-records.html"
+                        hx-get="partials/app-usage.html"
                         hx-target="#app-view"
                       >
                         <span class="size-1.5 rounded-full bg-allow"></span>
-                        Audit log
+                        Usage
                       </button>
                       <button
                         role="tab"
                         aria-selected="false"
                         class="app-nav"
-                        hx-get="partials/app-usage.html"
+                        hx-get="partials/app-records.html"
                         hx-target="#app-view"
                       >
                         <span class="size-1.5 rounded-full bg-ink-400"></span>
-                        Usage
+                        Audit log
                       </button>
                     </nav>
                     <p
@@ -1040,7 +970,7 @@ allow <span class="tk-k">if</span> {
                     id="app-view"
                     data-panel
                     class="min-h-[560px] flex-1 bg-ink-950"
-                    hx-get="partials/app-records.html"
+                    hx-get="partials/app-usage.html"
                     hx-trigger="load"
                   >
                     <p class="p-6 font-mono text-xs text-ink-500">Loading…</p>
@@ -1291,6 +1221,167 @@ allow <span class="tk-k">if</span> {
         </div>
       </section>
 
+      <!-- ───────────────────────── Govern: policy rules ───────────────────────── -->
+      <section id="policies" class="pt-24 lg:pt-32">
+        <div class="wrap">
+          <div class="sec">
+            <p class="eyebrow">Govern</p>
+            <h2 class="section-title">
+              Govern agents with Rego policies.
+            </h2>
+            <p class="section-lead">
+              cardea-proxy evaluates every outbound request with Open Policy
+              Agent before it leaves. Policies are written in Rego, so you can review, test
+              and version them like code. They can match on the agent, the session, the destination, the model, and the tool
+              name and arguments.
+            </p>
+            <div class="mt-14 grid grid-cols-1 gap-12 xl:grid-cols-[1fr_1.3fr]">
+              <dl class="facts self-start xl:!grid-cols-1">
+                <div>
+                  <dt>MCP and tool calls</dt>
+                  <dd>
+                    Allow a tool for one agent, refuse it for another, or allow
+                    it only with certain arguments.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Domains</dt>
+                  <dd>
+                    List the hosts an agent may reach. Everything else is
+                    refused.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Models</dt>
+                  <dd>
+                    Choose which providers and models each agent may call.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Denied requests</dt>
+                  <dd>
+                    A denied request never leaves the proxy. The agent gets a
+                    403, and the audit record names the rule that matched.
+                  </dd>
+                </div>
+              </dl>
+              <div class="panel self-start overflow-hidden">
+                <div class="panel-head">
+                  <span>policies/policy.rego</span
+                  ><span class="text-ink-500">example</span>
+                </div>
+                <pre
+                  class="code p-5"
+                ><code><span class="tk-k">package</span> cardea.policy
+
+<span class="tk-c"># Tools each agent may use. Unlisted agents get none.</span>
+allowed_tools := {
+    <span class="tk-s">"support-bot"</span>: {
+        <span class="tk-s">"search_tickets"</span>, <span class="tk-s">"get_ticket"</span>,
+        <span class="tk-s">"draft_reply"</span>,
+    },
+    <span class="tk-s">"build-bot"</span>: {
+        <span class="tk-s">"Bash"</span>, <span class="tk-s">"Read"</span>,
+        <span class="tk-s">"get_file_contents"</span>, <span class="tk-s">"create_pull_request"</span>,
+    },
+}
+
+tool_allowed(name) <span class="tk-k">if</span> name <span class="tk-k">in</span> allowed_tools[input.agent.id]
+
+deny <span class="tk-k">contains</span> <span class="tk-s">"tool-not-allowed"</span> <span class="tk-k">if</span> {
+    <span class="tk-k">some</span> tool <span class="tk-k">in</span> input.tools
+    <span class="tk-k">not</span> tool_allowed(tool.name)
+}
+
+<span class="tk-c"># support-bot may only call Mistral models.</span>
+deny <span class="tk-k">contains</span> <span class="tk-s">"model-not-allowed"</span> <span class="tk-k">if</span> {
+    input.agent.id == <span class="tk-s">"support-bot"</span>
+    <span class="tk-k">not</span> startswith(input.model, <span class="tk-s">"mistral-"</span>)
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── Secrets ───────────────────────── -->
+      <section id="secrets" class="pt-24 lg:pt-32">
+        <div class="wrap">
+          <div class="sec">
+            <p class="eyebrow">Secret management</p>
+            <h2 class="section-title">Keep API keys out of the agent.</h2>
+            <p class="section-lead">
+              Keys for model providers, MCP servers and internal APIs are stored
+              in a vault (OpenBao) that only cardea-proxy can read. The agent
+              never receives them, so a prompt injection or a compromised tool
+              has no key to send anywhere.
+            </p>
+            <div class="mt-14 grid grid-cols-1 gap-12 xl:grid-cols-[1fr_1.3fr]">
+              <dl class="facts self-start xl:!grid-cols-1">
+                <div>
+                  <dt>One place for keys</dt>
+                  <dd>
+                    Keys are no longer copied into agent images, environment
+                    variables or CI settings.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Scoped per agent</dt>
+                  <dd>
+                    Each agent gets the credentials for the destinations its
+                    rules allow, and no others.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Rotation</dt>
+                  <dd>
+                    Rotate a key in the vault. The next request uses it, with no
+                    image to rebuild.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Short-lived tokens</dt>
+                  <dd>
+                    The session token only works through the proxy, and is
+                    revoked when the session ends.
+                  </dd>
+                </div>
+              </dl>
+              <div class="self-start">
+                <div class="panel overflow-hidden">
+                  <div class="panel-head">
+                    <span>sent by the agent, in the VM</span
+                    ><span class="text-ink-500">example</span>
+                  </div>
+                  <pre
+                    class="code p-5"
+                  ><code><span class="tk-k">POST</span> https://api.anthropic.com/v1/messages
+<span class="tk-k">x-cardea-session:</span> <span class="tk-s">cst_7f3a9c…</span>
+<span class="tk-c"># no API key</span></code></pre>
+                </div>
+                <p
+                  class="border-x border-ink-700 px-5 py-4 font-mono text-[11px] text-ink-400"
+                >
+                  <span aria-hidden="true" class="text-signal">↓</span>
+                  cardea-proxy: token checked, rules passed, key read from the
+                  vault
+                </p>
+                <div class="panel overflow-hidden">
+                  <div class="panel-head">
+                    <span>forwarded by cardea-proxy</span
+                    ><span class="text-ink-500">example</span>
+                  </div>
+                  <pre
+                    class="code p-5"
+                  ><code><span class="tk-k">POST</span> https://api.anthropic.com/v1/messages
+<span class="tk-k">x-api-key:</span> <span class="tk-n">sk-ant-••••••••</span>  <span class="tk-c"># vault: anthropic/prod</span></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ───────────────────────── Adoption ───────────────────────── -->
       <section id="adoption" class="pt-24 lg:pt-32">
         <div class="wrap">
@@ -1307,10 +1398,10 @@ allow <span class="tk-k">if</span> {
             >
               <li class="border-t border-ink-600 pt-5">
                 <span class="step-n">1</span>
-                <h3 class="mt-6 font-semibold text-ink-50">Deploy Cardea</h3>
+                <h3 class="mt-6 font-semibold text-ink-50">Choose where to run</h3>
                 <p class="mt-2 text-[0.9375rem]/6 text-ink-400">
-                  On a Kubernetes cluster with the Kata Containers runtime, or
-                  use our service hosted in EU data centres.
+                  Use Cardea Cloud, hosted in EU data centres, or deploy Cardea
+                  on your own Kubernetes cluster with Kata Containers.
                 </p>
               </li>
               <li class="border-t border-ink-600 pt-5">
@@ -1375,7 +1466,7 @@ allow <span class="tk-k">if</span> {
                 <div>
                   <dt>EU data centres</dt>
                   <dd>
-                    Our hosted service runs in the EU, operated from France.
+                    Cardea Cloud runs in the EU, operated from France.
                   </dd>
                 </div>
                 <div>
@@ -1407,8 +1498,8 @@ allow <span class="tk-k">if</span> {
               <div>
                 <h2 class="section-title">Start a 30-day pilot.</h2>
                 <p class="section-lead">
-                  One agent, one workflow, in a Cardea sandbox on your
-                  infrastructure or ours. We are working with a small number of
+                  One agent, one workflow, on Cardea Cloud or your own
+                  infrastructure. We are working with a small number of
                   design partners in healthcare, legal, finance and software.
                 </p>
                 <p class="mt-6 max-w-[38rem] text-[0.9375rem]/6 text-ink-400">
@@ -1532,7 +1623,8 @@ allow <span class="tk-k">if</span> {
               class="h-14 w-auto"
             />
             <p class="mt-4 text-[0.9375rem]/6 text-ink-400">
-              Secure sandboxes for AI agents. Open source, built in France.
+              The platform for secure agentic AI. Open source, built in
+                France.
             </p>
           </div>
           <div
@@ -1542,7 +1634,7 @@ allow <span class="tk-k">if</span> {
               <p class="font-semibold text-ink-50">Product</p>
               <ul class="mt-3 space-y-2 text-ink-400">
                 <li>
-                  <a href="#sandbox" class="hover:text-ink-50">Sandbox</a>
+                  <a href="#sandbox" class="hover:text-ink-50">Remote agents</a>
                 </li>
                 <li>
                   <a href="#policies" class="hover:text-ink-50">Policy rules</a>
@@ -1552,7 +1644,7 @@ allow <span class="tk-k">if</span> {
                 </li>
                 <li>
                   <a href="#observability" class="hover:text-ink-50"
-                    >Observability</a
+                    >AI usage</a
                   >
                 </li>
                 <li>
